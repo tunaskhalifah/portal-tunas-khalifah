@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
 :root {
   --bg-1: #edf6ff;
