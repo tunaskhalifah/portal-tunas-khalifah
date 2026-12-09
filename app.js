@@ -62,14 +62,18 @@
     if (!isConfigured) {
       throw new Error('Fail config.js belum diisi dengan SUPABASE_URL dan SUPABASE_ANON_KEY.');
     }
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/${name}`, {
+    const bodyData = {
+      ...(payload || {}),
+      action: name === 'tkis-jadual' ? 'jadual' : (payload?.action || 'login'),
+    };
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/smooth-handler`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         apikey: SUPABASE_ANON_KEY,
         Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
       },
-      body: JSON.stringify(payload || {}),
+      body: JSON.stringify(bodyData),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.ok === false) {
