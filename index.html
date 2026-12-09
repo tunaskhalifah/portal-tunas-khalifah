@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Tunas Khalifah</title>
+  <link rel="icon" href="https://i.postimg.cc/wjWjzhGM/png-20220506-181857-0000-%281%29.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SKRIN LOG MASUK -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="https://i.postimg.cc/wjWjzhGM/png-20220506-181857-0000-%281%29.png" alt="Logo Tunas Khalifah Islamic School" width="60" height="60">
+        <div>
+          <strong>TUNAS KHALIFAH ISLAMIC SCHOOL</strong>
+          <span>BERILMU · BERTAKWA · BERISTIQAMAH</span>
+        </div>
+      </div>
+
+      <div class="login-heading">
+        <span class="eyebrow">PORTAL SEKOLAH · VERSI WEB</span>
+        <h1>Assalamualaikum</h1>
+        <p>Log masuk menggunakan ID SPS dan kata laluan portal anda.</p>
+      </div>
+
+      <div id="configWarn" class="alert alert-warn" hidden>
+        Sila kemas kini <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> dalam fail <code>config.js</code> terlebih dahulu.
+      </div>
+
+      <div id="loginMsg" class="alert alert-err" role="alert" hidden></div>
+
+      <form id="loginForm" autocomplete="on">
+        <label for="uid">ID Pengguna</label>
+        <input id="uid" name="username" autocomplete="username" placeholder="Masukkan ID SPS" required>
+
+        <label for="pw">Kata Laluan</label>
+        <div class="pw-wrap">
+          <input id="pw" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata laluan" required>
+          <button type="button" id="togglePw" class="pw-toggle" aria-label="Tunjukkan kata laluan">Lihat</button>
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" id="rememberMe" checked>
+          <span>Ingat saya pada peranti ini</span>
+        </label>
+
+        <button type="submit" id="loginBtn" class="btn-primary">Log Masuk →</button>
+      </form>
+
+      <div class="login-footer">Ilmu · Akhlak · Keterampilan · Generasi Khalifah</div>
+    </div>
+  </section>
+
+  <!-- PAPARAN UTAMA PORTAL -->
+  <div id="appView" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mini">
+          <img src="https://i.postimg.cc/wjWjzhGM/png-20220506-181857-0000-%281%29.png" alt="Logo TKIS" width="38" height="38">
+          <div>
+            <strong>Portal TKIS</strong>
+            <span id="userGreeting">Memuatkan...</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div id="roleBadges" class="badges"></div>
+          <button type="button" id="logoutBtn" class="btn-ghost">Log Keluar</button>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Menu utama">
+        <button type="button" class="nav-tab active" data-tab="jadualSaya">Jadual Saya</button>
+        <button type="button" class="nav-tab" data-tab="jejakGuru">Jejak Guru (Sekolah)</button>
+        <button type="button" class="nav-tab" data-tab="profil">Profil Saya</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- BAR KAWALAN TARIKH & MUAT SEMULA -->
+      <section class="toolbar card">
+        <div class="toolbar-group">
+          <label for="tarikhInput">Tarikh Jadual</label>
+          <input type="date" id="tarikhInput">
+        </div>
+        <div class="toolbar-meta">
+          <span id="syncInfo" class="muted">Memuatkan data dari Supabase...</span>
+          <button type="button" id="refreshBtn" class="btn-secondary">Muat Semula</button>
+        </div>
+      </section>
+
+      <!-- KAD RINGKASAN -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Slot Saya (Minggu Ini)</span>
+          <strong id="statMySlots" class="stat-val">-</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Slot Saya (Hari Ini)</span>
+          <strong id="statTodaySlots" class="stat-val">-</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Jumlah Slot Sekolah</span>
+          <strong id="statAllSlots" class="stat-val">-</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pangkalan Data</span>
+          <strong class="stat-val stat-ok">Supabase</strong>
+        </div>
+      </section>
+
+      <div id="appError" class="alert alert-err" hidden></div>
+
+      <!-- TAB 1: JADUAL SAYA -->
+      <section id="tab-jadualSaya" class="tab-panel">
+        <div class="panel-head">
+          <h2>Jadual Waktu Saya</h2>
+          <div id="myDayPills" class="day-pills"></div>
+        </div>
+        <div id="myScheduleWrap" class="schedule-list"></div>
+      </section>
+
+      <!-- TAB 2: JEJAK GURU (SEKOLAH) -->
+      <section id="tab-jejakGuru" class="tab-panel" hidden>
+        <div class="panel-head">
+          <h2>Jejak Guru · Jadual Keseluruhan Sekolah</h2>
+          <div id="allDayPills" class="day-pills"></div>
+        </div>
+        <div class="filters card">
+          <select id="filterGuru" aria-label="Tapis mengikut guru">
+            <option value="">Semua Guru</option>
+          </select>
+          <select id="filterKelas" aria-label="Tapis mengikut kelas">
+            <option value="">Semua Kelas</option>
+          </select>
+          <input type="search" id="filterSearch" placeholder="Cari subjek, aktiviti, atau lokasi...">
+        </div>
+        <div class="table-wrap card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Hari</th>
+                <th>Masa</th>
+                <th>Kelas</th>
+                <th>Subjek / Aktiviti</th>
+                <th>Guru</th>
+                <th>Lokasi</th>
+              </tr>
+            </thead>
+            <tbody id="allScheduleBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: PROFIL SAYA -->
+      <section id="tab-profil" class="tab-panel" hidden>
+        <div class="card profile-card">
+          <h2>Profil Pengguna</h2>
+          <dl id="profileGrid" class="profile-grid"></dl>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
