@@ -6717,6 +6717,7 @@ html[data-theme="dark"] .pp-quran-card{--pp-reading-bg:#234b3f;--pp-accent:#aef2
     tkisUiRun().withSuccessHandler(result=>{
       if(!current())return;done();
       try{
+        if(result&&result.printHtml&&result.html&&window.tkisOpenPrintPdf){window.tkisOpenPrintPdf(result.html,result.filename,!!result.landscape);msg.textContent='Pratonton PDF dibuka untuk '+(result.bilangan||result.count||0)+' LP.';return;}
         const bytes=Uint8Array.from(atob(result.base64),c=>c.charCodeAt(0));
         const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
         const link=document.createElement('a');link.href=url;link.download=result.filename;
