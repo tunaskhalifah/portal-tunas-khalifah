@@ -8292,13 +8292,16 @@ const list=$('klList');new MutationObserver(()=>{if(list.querySelector('.kl-skel
 })();
 </script>
 <style>
-.tkis-ico-svg{width:17px!important;height:17px!important;flex:none!important;display:inline-block!important;vertical-align:middle!important;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tkis-ico-duo{fill:currentColor;fill-opacity:.14;stroke:none}
-button.tkis-ico-only{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:38px!important;min-width:38px!important;max-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;border-radius:10px!important;line-height:1!important;flex:none!important}
+.tkis-ico-svg{width:17px;height:17px;flex:none;display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.module-icon .tkis-ico-svg{width:24px;height:24px;stroke-width:1.9}
+.tkis-nav-button .tkis-ico-svg{width:20px;height:20px;stroke-width:1.9}
+.tkis-ico-duo{fill:currentColor;fill-opacity:.24;stroke:none}
+button[hidden].tkis-ico-only,button[hidden].tkis-ico-btn{display:none!important}
+button.tkis-ico-only:not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important;width:38px!important;min-width:38px!important;max-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;border-radius:10px!important;line-height:1!important;flex:none!important}
 button.tkis-ico-only .tkis-ico-svg{width:18px!important;height:18px!important}
-button.modal-close.tkis-ico-only{width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;border-radius:10px!important}
-button.tkis-ico-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
-button.tkis-ico-btn.back-link{justify-content:flex-start!important}
+button.modal-close.tkis-ico-only:not([hidden]){width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;border-radius:10px!important}
+button.tkis-ico-btn:not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
+button.tkis-ico-btn.back-link:not([hidden]){justify-content:flex-start!important}
 button.tkis-ico-refresh .tkis-ico-svg{transition:transform .3s ease}
 button.tkis-ico-refresh:hover .tkis-ico-svg{transform:rotate(135deg)}
 button.tkis-ico-danger{color:#b42318!important;border-color:#f3c4c0!important;background:#fff5f4!important}
@@ -8402,7 +8405,7 @@ html[data-theme="dark"] button.tkis-ico-danger{color:#fda29b!important;border-co
  }
 
  function classifyButton(btn){
-  if(!btn||btn.dataset.tkisIcoDone==='1'||btn.classList.contains('module-card')||btn.classList.contains('tkis-nav-button')||btn.closest('.tkis-hub-tabs'))return null;
+  if(!btn||btn.dataset.tkisIcoDone==='1'||btn.classList.contains('module-card')||btn.classList.contains('tkis-nav-button')||btn.classList.contains('back-link')||btn.closest('.tkis-hub-tabs'))return null;
   const raw=(btn.textContent||'').replace(/\s+/g,' ').trim();
   const low=raw.toLowerCase();
   // 1. Ikon sahaja: Tutup & Refresh / Muat semula
@@ -8412,7 +8415,7 @@ html[data-theme="dark"] button.tkis-ico-danger{color:#fda29b!important;border-co
   if(raw==='↻'||low==='muat semula'||low.startsWith('muat semula ')||low==='refresh'){
    return {mode:'only',icon:'refresh',label:raw==='↻'?'Muat semula':raw,extra:'tkis-ico-refresh'};
   }
-  if(!raw||raw.length>48||btn.querySelector('svg'))return null;
+  if(!raw||raw.length>48||btn.classList.contains('users-action')||btn.classList.contains('tkis-icon-btn')||btn.dataset.quranIcon||btn.dataset.prestasiIcon)return null;
   // 2. Ikon moden + label ringkas
   if(low.startsWith('←')||low==='kembali'||low.startsWith('kembali '))return {mode:'label',icon:'back',text:raw.replace(/^←\s*/,'')};
   if(low.startsWith('simpan')||low==='semak dan simpan')return {mode:'label',icon:'save',text:raw};
