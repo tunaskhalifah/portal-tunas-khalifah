@@ -594,7 +594,7 @@ const tkisTransport = (function () {
 window.tkisOpenPrintPdf = function(rawHtml, filename, isLandscape) {
   const safeTitle = String(filename || 'Laporan_TKIS').replace(/\.pdf$/i, '').replace(/[<>&"]/g, '');
   const landscape = Boolean(isLandscape) || /@page\s*\{[^}]*landscape/i.test(String(rawHtml || ''));
-  const pageRule = landscape ? '@page{size:A4 landscape!important;margin:10mm}' : '@page{size:A4 portrait!important;margin:10mm}';
+  const pageRule = landscape ? '@page{size:A4 landscape;margin:10mm}' : '@page{size:A4 portrait;margin:10mm}';
   const orientLabel = landscape ? 'A4 Landscape' : 'A4 Portrait';
   const barCss = '<style>' + pageRule + '@media print{.tkis-print-bar{display:none!important}html,body{margin:0!important;padding:0!important}}@media screen{body{padding-top:56px!important;max-width:' + (landscape ? '297mm' : '210mm') + ';margin:0 auto!important}.tkis-print-bar{position:fixed;top:0;left:0;right:0;z-index:9999;background:#0f2740;color:#fff;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:Arial,sans-serif;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2)}.tkis-print-bar button{background:#087e8b;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:12px}.tkis-print-bar .btn-close{background:#334e68}}</style>';
   const barHtml = '<div class="tkis-print-bar"><span><strong>Pratonton PDF Rasmi (' + orientLabel + ')</strong> — ' + safeTitle + '.pdf</span><span style="display:flex;gap:8px"><button type="button" onclick="window.print()">Cetak / Simpan PDF</button><button type="button" class="btn-close" onclick="window.close()">Tutup</button></span></div>';
