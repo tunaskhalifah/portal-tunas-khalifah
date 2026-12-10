@@ -551,7 +551,34 @@ const tkisTransport = (function () {
         complete(true, new Error('Fail config.js belum diisi dengan SUPABASE_URL dan SUPABASE_ANON_KEY.'));
         return;
       }
-      fetch(baseUrl + '/functions/v1/smooth-handler', {
+      const cacheStore = window.__tkisRpcCache || (window.__tkisRpcCache = new Map());
+      const inflight = window.__tkisRpcInflight || (window.__tkisRpcInflight = new Map());
+      const READ_CACHEABLE = new Set([
+        'dsOptions', 'akOptions', 'pbdOptions', 'adPlacementOptions', 'adSubjectList',
+        'tsList', 'plKelasRingkas', 'csOptions', 'gstOptions', 'tkisPdfPilihan',
+        'tkisPbdPilihan', 'tkisExcelPilihan', 'paChoices', 'dpOptions', 'kkOptions',
+        'prOptions', 'qbAssignments', 'qbModuleAccess', 'getUserContext', 'puGet'
+      ]);
+      const isMutation = /save|simpan|create|cipta|delete|padam|update|kemas|promote|archive|arkib|transfer|tukar|import|reset|assign|tugasan|hantar|lulus|batal|selesai|ubah|aktif|login|logout/i.test(name);
+      const isCacheable = !isMutation && READ_CACHEABLE.has(name);
+      const cacheKey = name + ':' + JSON.stringify(args);
+
+      if (isCacheable) {
+        const hit = cacheStore.get(cacheKey);
+        if (hit && Date.now() - hit.ts < 45000) {
+          queueMicrotask(() => complete(false, structuredClone ? structuredClone(hit.val) : JSON.parse(JSON.stringify(hit.val))));
+          return;
+        }
+        if (inflight.has(cacheKey)) {
+          inflight.get(cacheKey).then(
+            val => complete(false, structuredClone ? structuredClone(val) : JSON.parse(JSON.stringify(val))),
+            err => complete(true, err instanceof Error ? err : new Error(String(err)))
+          );
+          return;
+        }
+      }
+
+      const reqPromise = fetch(baseUrl + '/functions/v1/smooth-handler', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -567,10 +594,24 @@ const tkisTransport = (function () {
         if (!res.ok || (data && data.__tkisRpcError)) {
           throw new Error((data && data.message) || ('Ralat pelayan (HTTP ' + res.status + ')'));
         }
-        return data && Object.prototype.hasOwnProperty.call(data, '__tkisRpcResult') ? data.__tkisRpcResult : data;
-      })
-      .then(value => complete(false, value))
-      .catch(error => complete(true, error instanceof Error ? error : new Error(String(error))));
+        const result = data && Object.prototype.hasOwnProperty.call(data, '__tkisRpcResult') ? data.__tkisRpcResult : data;
+        if (isMutation) {
+          cacheStore.clear();
+        } else if (isCacheable) {
+          if (cacheStore.size > 80) cacheStore.clear();
+          cacheStore.set(cacheKey, { ts: Date.now(), val: result });
+        }
+        return result;
+      });
+
+      if (isCacheable) {
+        inflight.set(cacheKey, reqPromise);
+        reqPromise.finally(() => inflight.delete(cacheKey));
+      }
+
+      reqPromise
+        .then(value => complete(false, value))
+        .catch(error => complete(true, error instanceof Error ? error : new Error(String(error))));
     } catch (error) {
       complete(true, error);
     }
@@ -8274,4 +8315,94 @@ html body :is(dialog, [role="dialog"].tkis-popup):is(#lpAlertDialog, dialog, .tk
   overscroll-behavior: contain;
 }
 </style>
+<style>
+.tkis-hub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:6px;border-radius:12px;background:var(--ui-soft,#eef5fb);border:1px solid var(--ui-line,#d4e5f5)}
+.tkis-hub-tabs button{flex:1 1 auto;min-height:38px;margin:0;padding:8px 14px;border:0;border-radius:9px;background:transparent;color:var(--ui-muted,#4b6278);font-weight:600;font-size:.86rem;cursor:pointer;transition:background .15s,color .15s}
+.tkis-hub-tabs button.is-active{background:var(--ui-card,#fff);color:var(--ui-head,#102d55);box-shadow:0 2px 8px rgba(16,45,85,.08)}
+.tkis-hub-tabs button:hover:not(.is-active){background:rgba(255,255,255,.5);color:var(--ui-head,#102d55)}
+html[data-theme="dark"] .tkis-hub-tabs{background:#182a38;border-color:#355066}
+html[data-theme="dark"] .tkis-hub-tabs button{color:#a9c2d8}
+html[data-theme="dark"] .tkis-hub-tabs button.is-active{background:#254056;color:#f0f7ff}
+</style>
+<script>
+(function(){
+ function makeTabs(items){
+  const bar=document.createElement('div');bar.className='tkis-hub-tabs';bar.setAttribute('role','tablist');
+  items.forEach(item=>{
+   const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
+   b.textContent=item.label;if(item.active)b.classList.add('is-active');
+   b.addEventListener('click',item.onClick);bar.appendChild(b);
+  });
+  return bar;
+ }
+
+ // 1. Hub Kelas & Murid: sambungkan Penempatan Murid <-> Tetapan Kelas
+ const adView=document.getElementById('adView');
+ const classDlg=document.getElementById('adClassDialog');
+ const classBtn=document.getElementById('adClassOpen');
+ const placementBtn=document.querySelector('[data-ad="kelas"]');
+ if(adView&&classDlg&&classBtn&&placementBtn){
+  const adTabs=makeTabs([
+   {label:'Penempatan & Naik Kelas',active:true,onClick:()=>{}},
+   {label:'Tetapan Kelas',active:false,onClick:()=>{
+    const dlg=adView.closest('dialog');if(dlg&&dlg.open)dlg.querySelector('.modal-close')?.click();
+    classBtn.click();
+   }}
+  ]);
+  adTabs.hidden=true;
+  adView.insertBefore(adTabs,adView.firstChild);
+  const syncAdTabs=()=>{adTabs.hidden=(typeof adKind==='undefined'||adKind!=='kelas');};
+  placementBtn.addEventListener('click',()=>setTimeout(syncAdTabs,0));
+  document.querySelectorAll('[data-ad]').forEach(b=>b.addEventListener('click',()=>setTimeout(syncAdTabs,0)));
+
+  const clBody=classDlg.querySelector('.modal-body');
+  if(clBody){
+   const clTabs=makeTabs([
+    {label:'Penempatan & Naik Kelas',active:false,onClick:()=>{
+     if(classDlg.open)classDlg.close();
+     placementBtn.click();
+    }},
+    {label:'Tetapan Kelas',active:true,onClick:()=>{}}
+   ]);
+   clBody.insertBefore(clTabs,clBody.firstChild);
+  }
+ }
+
+ // 2. Hub Kurikulum & Subjek: sambungkan Urus Subjek <-> Guru Subjek
+ const subjDlg=document.getElementById('subjectMaster');
+ const subjBtn=document.getElementById('adSubjectOpen');
+ const gstCard=Array.from(document.querySelectorAll('#moduleAdmin .module-card')).find(el=>/tetapan guru subjek/i.test(el.textContent||''));
+ if(subjDlg&&subjBtn&&gstCard){
+  const smBody=subjDlg.querySelector('.sm-body');
+  if(smBody){
+   const smTabs=makeTabs([
+    {label:'Senarai Subjek',active:true,onClick:()=>{}},
+    {label:'Subjek & Guru Kelas',active:false,onClick:()=>{
+     if(subjDlg.open)subjDlg.close();
+     gstCard.click();
+    }}
+   ]);
+   smBody.insertBefore(smTabs,smBody.firstChild);
+  }
+ }
+
+ // 3. Hub Sesi & Takwim: pautan pantas ke Kalendar Takwim dari Tahun & Sesi
+ const calBtn=Array.from(document.querySelectorAll('#moduleAdmin .module-card')).find(el=>/tetapan takwim/i.test(el.textContent||''));
+ const yearBtn=document.querySelector('[data-ad="tahun"]');
+ if(adView&&calBtn&&yearBtn){
+  const yrTabs=makeTabs([
+   {label:'Tahun & Semester',active:true,onClick:()=>{}},
+   {label:'Tetapan Takwim Sekolah',active:false,onClick:()=>{
+    const dlg=adView.closest('dialog');if(dlg&&dlg.open)dlg.querySelector('.modal-close')?.click();
+    calBtn.click();
+   }}
+  ]);
+  yrTabs.hidden=true;
+  adView.insertBefore(yrTabs,adView.firstChild);
+  const syncYrTabs=()=>{yrTabs.hidden=(typeof adKind==='undefined'||adKind!=='tahun');};
+  yearBtn.addEventListener('click',()=>setTimeout(syncYrTabs,0));
+  document.querySelectorAll('[data-ad]').forEach(b=>b.addEventListener('click',()=>setTimeout(syncYrTabs,0)));
+ }
+})();
+</script>
 </body></html>
