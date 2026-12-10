@@ -593,49 +593,33 @@ const tkisTransport = (function () {
 
 window.tkisOpenPrintPdf = function(rawHtml, filename, isLandscape) {
   const safeTitle = String(filename || 'Laporan_TKIS').replace(/\.pdf$/i, '').replace(/[<>&"]/g, '');
-  const landscape = Boolean(isLandscape) || /@page\s*\{[^}]*landscape/i.test(String(rawHtml || ''));
-  const pageRule = landscape ? '@page{size:A4 landscape;margin:10mm}' : '@page{size:A4 portrait;margin:10mm}';
-  const orientLabel = landscape ? 'A4 Landscape' : 'A4 Portrait';
-  const barCss = '<style>' + pageRule + '@media print{.tkis-print-bar{display:none!important}html,body{margin:0!important;padding:0!important}}@media screen{body{padding-top:56px!important;max-width:' + (landscape ? '297mm' : '210mm') + ';margin:0 auto!important}.tkis-print-bar{position:fixed;top:0;left:0;right:0;z-index:9999;background:#0f2740;color:#fff;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:Arial,sans-serif;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2)}.tkis-print-bar button{background:#087e8b;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:12px}.tkis-print-bar .btn-close{background:#334e68}}</style>';
-  const barHtml = '<div class="tkis-print-bar"><span><strong>Pratonton PDF Rasmi (' + orientLabel + ')</strong> — ' + safeTitle + '.pdf</span><span style="display:flex;gap:8px"><button type="button" onclick="window.print()">Cetak / Simpan PDF</button><button type="button" class="btn-close" onclick="window.close()">Tutup</button></span></div>';
   let doc = String(rawHtml || '');
+  const landscape = Boolean(isLandscape) || /@page\s*\{[^}]*landscape/i.test(doc);
+  doc = doc.replace(/@page\s*\{[^}]*\}/gi, '');
+  const pageRule = landscape ? '@page{size:297mm 210mm;margin:10mm}' : '@page{size:210mm 297mm;margin:10mm}';
+  const orientLabel = landscape ? 'A4 Landscape' : 'A4 Portrait';
+  const barCss = '<style>' + pageRule + '@media print{.tkis-print-bar{display:none!important}html,body{margin:0!important;padding:0!important;width:100%!important;max-width:none!important}}@media screen{body{padding-top:58px!important;max-width:' + (landscape ? '297mm' : '210mm') + ';margin:0 auto!important}.tkis-print-bar{position:fixed;top:0;left:0;right:0;z-index:9999;background:#0f2740;color:#fff;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:Arial,sans-serif;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2)}.tkis-print-bar button{background:#087e8b;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:12px}.tkis-print-bar .btn-close{background:#334e68}}</style>';
+  const autoScript = '<script>window.addEventListener("load",function(){setTimeout(function(){try{window.focus();window.print()}catch(_){}},300)});<\/script>';
+  const barHtml = '<div class="tkis-print-bar"><span><strong>Pratonton PDF Rasmi (' + orientLabel + ')</strong> — ' + safeTitle + '.pdf</span><span style="display:flex;gap:8px"><button type="button" onclick="window.print()">Cetak / Simpan PDF</button><button type="button" class="btn-close" onclick="window.close()">Tutup</button></span></div>';
   if (/<\/head>/i.test(doc)) {
-    doc = doc.replace(/<\/head>/i, '<title>' + safeTitle + '</title>' + barCss + '</head>');
+    doc = doc.replace(/<\/head>/i, '<title>' + safeTitle + '</title>' + barCss + autoScript + '</head>');
   } else {
-    doc = '<!doctype html><html><head><meta charset="utf-8"><title>' + safeTitle + '</title>' + barCss + '</head><body>' + doc + '</body></html>';
+    doc = '<!doctype html><html><head><meta charset="utf-8"><title>' + safeTitle + '</title>' + barCss + autoScript + '</head><body>' + doc + '</body></html>';
   }
   doc = /<body[^>]*>/i.test(doc) ? doc.replace(/<body([^>]*)>/i, '<body$1>' + barHtml) : barHtml + doc;
-  const w = window.open('', '_blank');
+  const blobUrl = URL.createObjectURL(new Blob([doc], { type: 'text/html;charset=utf-8' }));
+  const w = window.open(blobUrl, '_blank');
   if (w) {
-    w.document.open();
-    w.document.write(doc);
-    w.document.close();
-    const trigger = () => { try { w.focus(); w.print(); } catch (_) {} };
-    const imgs = Array.from(w.document.images || []);
-    if (!imgs.length || imgs.every(i => i.complete)) {
-      setTimeout(trigger, 250);
-    } else {
-      let done = false;
-      const go = () => { if (done) return; done = true; setTimeout(trigger, 150); };
-      let pending = imgs.filter(i => !i.complete).length;
-      imgs.forEach(i => { if (!i.complete) { i.onload = i.onerror = () => { if (--pending <= 0) go(); }; } });
-      setTimeout(go, 1800);
-    }
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 120000);
     return true;
   }
   const f = document.createElement('iframe');
   f.style.cssText = 'position:fixed;left:-9999px;top:0;width:' + (landscape ? '297mm' : '210mm') + ';height:' + (landscape ? '210mm' : '297mm') + ';border:0;opacity:0;pointer-events:none';
+  f.src = blobUrl;
   document.body.appendChild(f);
-  const fw = f.contentWindow;
-  fw.document.open();
-  fw.document.write(doc);
-  fw.document.close();
   const prevTitle = document.title;
   document.title = safeTitle;
-  setTimeout(() => {
-    try { fw.focus(); fw.print(); } catch (_) {}
-    setTimeout(() => { document.title = prevTitle; f.remove(); }, 2500);
-  }, 500);
+  setTimeout(() => { document.title = prevTitle; f.remove(); URL.revokeObjectURL(blobUrl); }, 60000);
   return true;
 };
 </script>
