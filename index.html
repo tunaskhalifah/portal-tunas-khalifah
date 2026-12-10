@@ -8371,6 +8371,8 @@ html[data-theme="dark"] #moduleAdmin .module-grid.admin-group-grid>button.module
   excel:'<path class="duo" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M12 11v8"/>',
   download:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
   eye:'<path class="duo" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  trophy:'<path class="duo" d="M7 4h10v6a5 5 0 0 1-10 0Z"/><path d="M7 4h10v6a5 5 0 0 1-10 0Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 15v5"/><path d="M8 20h8"/>',
+  shield:'<path class="duo" d="m12 3 8 3v6c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6Z"/><path d="m12 3 8 3v6c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6Z"/><path d="m9 12 2 2 4-4"/>',
   grad:'<path class="duo" d="m2 9 10-5 10 5-10 5Z"/><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11.5v5c0 2 3 3.5 6 3.5s6-1.5 6-3.5v-5"/><path d="M22 9v6"/>',
   settings:'<circle class="duo" cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="3.5"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9c0 .7.4 1.3 1.5 1H21a2 2 0 1 1 0 4h-.1c-1.1 0-1.5.4-1.5 1Z"/>'
  };
@@ -8459,11 +8461,31 @@ html[data-theme="dark"] #moduleAdmin .module-grid.admin-group-grid>button.module
    if(b&&!b.dataset.tkisB1)setBtnIcon(b,key,mode,b.textContent.trim()||label,false);
   });
 
-  // --- MODAL-MODAL JEJAK GURU, PENTADBIRAN, AKADEMIK & PBD ---
+  // --- MODUL 5 & 6: KOKURIKULUM & DISIPLIN ---
+  const kkHead=document.querySelector('#moduleKoku .kk-header-icon, #moduleKoku .module-icon');
+  if(kkHead&&!kkHead.dataset.tkisB1){const s=svgEl('trophy');if(s){kkHead.dataset.tkisB1='1';kkHead.replaceChildren(s);}}
+  const dsHead=document.querySelector('#moduleDisiplin .ds-header-icon, #moduleDisiplin .module-icon');
+  if(dsHead&&!dsHead.dataset.tkisB1){const s=svgEl('shield');if(s){dsHead.dataset.tkisB1='1';dsHead.replaceChildren(s);}}
+  [
+   ['kkLoad','eye','label','Semak rekod'],
+   ['kkOpenForm','plus','label','Tambah rekod murid'],
+   ['kkAddActivity','plus','label','Tambah aktiviti'],
+   ['dsOpen','shield','label','Borang aduan disiplin'],
+   ['hwOpen','book','label','Borang kerja rumah'],
+   ['dsHistoryToggle','history','label','Sejarah laporan'],
+   ['dsQueueOpen','clipboard','label','Kes Perlu Tindakan'],
+   ['dashOpen','eye','label','Dashboard disiplin']
+  ].forEach(([id,key,mode,label])=>{
+   const b=document.getElementById(id);
+   if(b&&!b.dataset.tkisB1)setBtnIcon(b,key,mode,b.textContent.trim()||label,false);
+  });
+
+  // --- MODAL-MODAL JEJAK GURU, PENTADBIRAN, AKADEMIK, PBD, KOKU & DISIPLIN ---
   const scopedIds=[
    'moduleAdmin','moduleJG','jgExitDialog','jgLeaveDialog','jgReplaceDialog','jgSwapDialog','jgGroupDialog','jgHistoryDialog',
    'adNewProfileDialog','adCreateDialog','adRolesDialog','adCalendarDialog','adTransferDialog','adClassDialog','adArchiveDialog','adPromoteDialog','adYearDialog','adDialog','subjectMaster','adPassDialog',
-   'moduleAkademik','pbdElemenDialog','akConfigDialog','akInputDialog','pbiDialog','pbiCfgDialog','learningJourneyDialog'
+   'moduleAkademik','pbdElemenDialog','akConfigDialog','akInputDialog','pbiDialog','pbiCfgDialog','learningJourneyDialog',
+   'moduleKoku','kkActivityDialog','kkFormDialog','moduleDisiplin','dsQueueDetail','hwDialog','dsiDialog','dsFormDialog'
   ];
   const adViewDlg=document.getElementById('adView')?.closest('dialog');
   const roots=scopedIds.map(id=>document.getElementById(id)).filter(Boolean);
@@ -8471,7 +8493,7 @@ html[data-theme="dark"] #moduleAdmin .module-grid.admin-group-grid>button.module
   document.querySelectorAll('dialog').forEach(d=>{
    if(roots.includes(d))return;
    const h=(d.querySelector('h2,h3')?.textContent||'').toLowerCase();
-   if(h.includes('akademik')||h.includes('pbd')||h.includes('pbl')||h.includes('learning journey')||h.includes('kehadiran semester')){
+   if(h.includes('akademik')||h.includes('pbd')||h.includes('pbl')||h.includes('learning journey')||h.includes('kehadiran semester')||h.includes('kokurikulum')||h.includes('segak')||h.includes('disiplin')||h.includes('kerja rumah')){
     roots.push(d);
    }
   });
@@ -8505,6 +8527,9 @@ html[data-theme="dark"] #moduleAdmin .module-grid.admin-group-grid>button.module
     else if(low.startsWith('semak')||low.startsWith('pratonton'))setBtnIcon(btn,'eye','label',raw,false);
     else if(low.startsWith('muatkan'))setBtnIcon(btn,'search','label',raw,false);
     else if(low==='isi / kemas kini pbd'||low.startsWith('isi '))setBtnIcon(btn,'edit','label',raw,false);
+    else if(low.startsWith('hantar'))setBtnIcon(btn,'send','label',raw,false);
+    else if(low.startsWith('sahkan'))setBtnIcon(btn,'check','label',raw,false);
+    else if(low.startsWith('cetak')||low.includes('print'))setBtnIcon(btn,'printer','label',raw,false);
    });
   });
  }
