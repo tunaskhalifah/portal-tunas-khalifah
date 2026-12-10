@@ -8292,200 +8292,182 @@ const list=$('klList');new MutationObserver(()=>{if(list.querySelector('.kl-skel
 })();
 </script>
 <style>
-.tkis-ico-svg{width:17px;height:17px;flex:none;display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.module-icon .tkis-ico-svg{width:24px;height:24px;stroke-width:1.9}
-.tkis-nav-button .tkis-ico-svg{width:20px;height:20px;stroke-width:1.9}
-.tkis-ico-duo{fill:currentColor;fill-opacity:.24;stroke:none}
-button[hidden].tkis-ico-only,button[hidden].tkis-ico-btn{display:none!important}
-button.tkis-ico-only:not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important;width:38px!important;min-width:38px!important;max-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;border-radius:10px!important;line-height:1!important;flex:none!important}
-button.tkis-ico-only .tkis-ico-svg{width:18px!important;height:18px!important}
-button.modal-close.tkis-ico-only:not([hidden]){width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;border-radius:10px!important}
-button.tkis-ico-btn:not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
-button.tkis-ico-btn.back-link:not([hidden]){justify-content:flex-start!important}
-button.tkis-ico-refresh .tkis-ico-svg{transition:transform .3s ease}
-button.tkis-ico-refresh:hover .tkis-ico-svg{transform:rotate(135deg)}
-button.tkis-ico-danger{color:#b42318!important;border-color:#f3c4c0!important;background:#fff5f4!important}
-button.tkis-ico-danger:hover{background:#fee4e2!important}
-html[data-theme="dark"] button.tkis-ico-danger{color:#fda29b!important;border-color:#7a2e2e!important;background:#3a1d21!important}
-.module-card .module-icon svg,.tkis-nav-button svg{stroke-width:1.9}
+/* Batch 1 UX & Ikon Moden: Jejak Guru (#moduleJG) + Pentadbiran (#moduleAdmin) */
+.tkis-m-ico{width:17px;height:17px;flex:none;display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tkis-m-ico .duo{fill:currentColor;fill-opacity:.22;stroke:none}
+#moduleAdmin .module-icon .tkis-m-ico{width:20px;height:20px;stroke-width:2}
+#moduleJG .jg-header-icon .tkis-m-ico,#moduleAdmin .ad-head-icon .tkis-m-ico{width:26px;height:26px;stroke-width:1.95}
+
+/* Butang ikon sahaja (Tutup & Muat semula) dalam 2 modul ini */
+button.tkis-b1-only:not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important;width:38px!important;min-width:38px!important;max-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;border-radius:10px!important;line-height:1!important;flex:none!important}
+button.modal-close.tkis-b1-only:not([hidden]){width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;border-radius:10px!important}
+button.tkis-b1-only .tkis-m-ico{width:18px;height:18px}
+button.tkis-b1-refresh .tkis-m-ico{transition:transform .3s ease}
+button.tkis-b1-refresh:hover .tkis-m-ico{transform:rotate(140deg)}
+
+/* Butang ikon + label ringkas dalam 2 modul ini */
+button.tkis-b1-btn:not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;border-radius:11px!important}
+button.tkis-b1-danger:not([hidden]){color:#b42318!important;border-color:#f3c4c0!important;background:#fff5f4!important}
+button.tkis-b1-danger:not([hidden]):hover{background:#fee4e2!important}
+html[data-theme="dark"] button.tkis-b1-danger:not([hidden]){color:#fda29b!important;border-color:#7a2e2e!important;background:#3a1d21!important}
+
+/* Kemasan warna lencana ikon kad Pentadbiran (moden & kemas) */
+#moduleAdmin .module-grid.admin-group-grid>button.module-card .module-icon{border-radius:9px!important;background:linear-gradient(135deg,#e0f2fe,#dbeafe)!important;color:#0369a1!important}
+#moduleAdmin .module-grid.admin-group-grid>button.module-card[data-ad="pengguna"] .module-icon{background:linear-gradient(135deg,#dbeafe,#bfdbfe)!important;color:#1d4ed8!important}
+#moduleAdmin .module-grid.admin-group-grid>button.module-card[data-ad="tahun"] .module-icon{background:linear-gradient(135deg,#ccfbf1,#99f6e4)!important;color:#0f766e!important}
+#moduleAdmin .module-grid.admin-group-grid>button.module-card[data-ad="kelas"] .module-icon,
+#moduleAdmin .module-grid.admin-group-grid>button.module-card#adClassOpen .module-icon,
+#moduleAdmin .module-grid.admin-group-grid>button.module-card#adSubjectOpen .module-icon{background:linear-gradient(135deg,#e0e7ff,#c7d2fe)!important;color:#4338ca!important}
+#moduleAdmin .module-grid.admin-group-grid>button.module-card#tgSemua .module-icon,
+#moduleAdmin .module-grid.admin-group-grid>button.module-card#adCircleOpen .module-icon{background:linear-gradient(135deg,#fef3c7,#fde68a)!important;color:#b45309!important}
+#moduleAdmin .module-grid.admin-group-grid>button.module-card#adExcludedOpen .module-icon{background:linear-gradient(135deg,#f1f5f9,#e2e8f0)!important;color:#475569!important}
+html[data-theme="dark"] #moduleAdmin .module-grid.admin-group-grid>button.module-card .module-icon{background:rgba(56,189,248,.18)!important;color:#7dd3fc!important}
+
+/* Kemasan bar butang tindakan Jejak Guru */
+#moduleJG .jejak-actions button:not([hidden]){padding:9px 14px!important;border-radius:11px!important;font-weight:650!important;transition:transform .15s,box-shadow .15s}
+#moduleJG .jejak-actions button:not([hidden]):hover{transform:translateY(-1px)}
 </style>
 <script>
 (function(){
- // Set ikon vektor moden terbina-dalam (sifar kebergantungan CDN, terus aktif serta-merta)
- const ICONS={
-  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-  refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
-  save:'<path class="tkis-ico-duo" d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
-  cancel:'<circle class="tkis-ico-duo" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
-  printer:'<path class="tkis-ico-duo" d="M6 14h12v7H6z"/><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/>',
-  pdf:'<path class="tkis-ico-duo" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>',
-  excel:'<path class="tkis-ico-duo" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M12 11v8"/>',
-  download:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
-  upload:'<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 20h14"/>',
-  trash:'<path class="tkis-ico-duo" d="M6 6h12l-1 14H7z"/><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>',
-  plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',
-  back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
-  send:'<path class="tkis-ico-duo" d="m22 2-7 20-4-9-9-4Z"/><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
-  check:'<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
-  search:'<circle class="tkis-ico-duo" cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
-  copy:'<rect class="tkis-ico-duo" x="9" y="9" width="12" height="12" rx="2"/><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-  edit:'<path class="tkis-ico-duo" d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
-  eye:'<path class="tkis-ico-duo" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
-  archive:'<rect class="tkis-ico-duo" x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/>',
-  promote:'<circle class="tkis-ico-duo" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/>',
-  swap:'<path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/>',
-  key:'<circle class="tkis-ico-duo" cx="8" cy="15" r="4"/><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 9.15-9.15"/><path d="m17 6 3 3"/><path d="m14 9 2 2"/>',
-  sparkles:'<path class="tkis-ico-duo" d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/>',
-  userCog:'<circle class="tkis-ico-duo" cx="9" cy="7" r="4"/><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a6 6 0 0 1 9-5.2"/><circle cx="18" cy="18" r="2.5"/><path d="M18 14v1.5M18 20.5V22M14 18h1.5M20.5 18H22"/>',
-  power:'<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>',
-  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
-  panel:'<rect class="tkis-ico-duo" x="3" y="4" width="6" height="16" rx="1"/><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
-  user:'<circle class="tkis-ico-duo" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>',
-  home:'<path class="tkis-ico-duo" d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/>',
-  jejak:'<circle class="tkis-ico-duo" cx="9" cy="8" r="3.5"/><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a5.5 5.5 0 0 1 11 0V20"/><path d="M16 5.5a3 3 0 0 1 0 5.5"/><path d="M17.5 13.5A5 5 0 0 1 21 18.5V20"/>',
-  akademik:'<path class="tkis-ico-duo" d="m2 9 10-5 10 5-10 5Z"/><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11.5v5c0 2 3 3.5 6 3.5s6-1.5 6-3.5v-5"/><path d="M22 9v6"/>',
-  pbd:'<rect class="tkis-ico-duo" x="5" y="4" width="14" height="17" rx="2"/><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m9 12 2 2 4-4"/><path d="M9 17h6"/>',
-  koku:'<path class="tkis-ico-duo" d="M7 4h10v6a5 5 0 0 1-10 0Z"/><path d="M7 4h10v6a5 5 0 0 1-10 0Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 15v5"/><path d="M8 20h8"/>',
-  disiplin:'<path class="tkis-ico-duo" d="m12 3 8 3v6c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6Z"/><path d="m12 3 8 3v6c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6Z"/><path d="m9 12 2 2 4-4"/>',
-  quran:'<path class="tkis-ico-duo" d="M12 6c-2.5-2-6-2.5-9-2v14c3-.5 6.5 0 9 2 2.5-2 6-2.5 9-2V4c-3-.5-6.5 0-9 2Z"/><path d="M12 6c-2.5-2-6-2.5-9-2v14c3-.5 6.5 0 9 2m0-14c2.5-2 6-2.5 9-2v14c-3-.5-6.5 0-9 2m0-14v14"/>',
-  kesihatan:'<path class="tkis-ico-duo" d="M19.5 12.5 12 20l-7.5-7.5a5 5 0 0 1 7.5-6.5 5 5 0 0 1 7.5 6.5Z"/><path d="M19.5 12.5 12 20l-7.5-7.5a5 5 0 0 1 7.5-6.5 5 5 0 0 1 7.5 6.5Z"/><path d="M7 12h3l1.2-2.2 1.8 4 1.2-1.8H17"/>',
-  eguru:'<rect class="tkis-ico-duo" x="3" y="4" width="18" height="14" rx="2"/><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="m9 11 2 2 4-4"/>',
-  admin:'<circle class="tkis-ico-duo" cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="3.5"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9c0 .7.4 1.3 1.5 1H21a2 2 0 1 1 0 4h-.1c-1.1 0-1.5.4-1.5 1Z"/>',
-  calendar:'<rect class="tkis-ico-duo" x="3" y="5" width="18" height="16" rx="2"/><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2"/>',
-  school:'<path class="tkis-ico-duo" d="M3 10 12 4l9 6v10H3Z"/><path d="M3 10 12 4l9 6v10H3Z"/><path d="M9 20v-6h6v6"/>',
-  megaphone:'<path class="tkis-ico-duo" d="m3 11 14-6v14L3 13Z"/><path d="m3 11 14-6v14L3 13Z"/><path d="M7 14v4a2 2 0 0 0 2 2h1"/>'
+ // Kekalkan fungsi tkisLucide untuk kad utama & bar navigasi asal
+ window.tkisLucide=function(){
+  if(!window.lucide)return;
+  const map={home:'House',goJejak:'UsersRound',goAkademik:'GraduationCap',goPBD:'ClipboardCheck',goKoku:'Trophy',goDisiplin:'ShieldCheck',goQuran:'BookOpen',kmGo:'HeartPulse',goEGuru:'UserRound',adminCard:'Settings'};
+  function set(el,name){const icon=lucide.icons[name];if(!el||!icon)return;const old=el.querySelector('svg');if(!old)return;const fresh=lucide.createElement(icon);fresh.setAttribute('aria-hidden','true');old.replaceWith(fresh)}
+  for(const [key,name] of Object.entries(map)){document.querySelectorAll('[data-nav="'+key+'"] span:first-child').forEach(el=>set(el,name));const card=document.getElementById(key);if(card)set(card.querySelector('.module-icon'),name)}
  };
 
- function createSvg(key,cls){
-  const body=ICONS[key];
-  if(!body)return null;
-  const tpl=document.createElement('template');
-  tpl.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" class="tkis-ico-svg'+(cls?' '+cls:'')+'">'+body+'</svg>';
-  return tpl.content.firstElementChild;
+ const SVG_PATHS={
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+  save:'<path class="duo" d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
+  cancel:'<circle class="duo" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+  plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',
+  trash:'<path class="duo" d="M6 6h12l-1 14H7z"/><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+  edit:'<path class="duo" d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  search:'<circle class="duo" cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  key:'<circle class="duo" cx="8" cy="15" r="4"/><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 9.15-9.15"/><path d="m17 6 3 3"/>',
+  upload:'<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 20h14"/>',
+  archive:'<rect class="duo" x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/>',
+  promote:'<circle class="duo" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/>',
+  swap:'<path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/>',
+  doorOut:'<path class="duo" d="M4 3h9v18H4z"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+  calOff:'<rect class="duo" x="3" y="5" width="18" height="16" rx="2"/><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m10 14 4 4M14 14l-4 4"/>',
+  replace:'<circle class="duo" cx="9" cy="7" r="4"/><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a6 6 0 0 1 9-5.2"/><path d="m16 18 2 2 4-4"/>',
+  calClock:'<rect class="duo" x="3" y="5" width="18" height="16" rx="2"/><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M12 13v3l2 1"/>',
+  history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+  users:'<circle class="duo" cx="9" cy="8" r="3.5"/><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a5.5 5.5 0 0 1 11 0V20"/><path d="M16 5.5a3 3 0 0 1 0 5.5"/><path d="M17.5 13.5A5 5 0 0 1 21 18.5V20"/>',
+  calendar:'<rect class="duo" x="3" y="5" width="18" height="16" rx="2"/><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2"/>',
+  school:'<path class="duo" d="M3 10 12 4l9 6v10H3Z"/><path d="M3 10 12 4l9 6v10H3Z"/><path d="M9 20v-6h6v6"/>',
+  book:'<path class="duo" d="M12 6c-2.5-2-6-2.5-9-2v14c3-.5 6.5 0 9 2 2.5-2 6-2.5 9-2V4c-3-.5-6.5 0-9 2Z"/><path d="M12 6c-2.5-2-6-2.5-9-2v14c3-.5 6.5 0 9 2m0-14c2.5-2 6-2.5 9-2v14c-3-.5-6.5 0-9 2m0-14v14"/>',
+  clipboard:'<rect class="duo" x="5" y="4" width="14" height="17" rx="2"/><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m9 12 2 2 4-4"/>',
+  fileOff:'<path class="duo" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/>',
+  send:'<path class="duo" d="m22 2-7 20-4-9-9-4Z"/><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  megaphone:'<path class="duo" d="m3 11 14-6v14L3 13Z"/><path d="m3 11 14-6v14L3 13Z"/><path d="M7 14v4a2 2 0 0 0 2 2h1"/>',
+  settings:'<circle class="duo" cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="3.5"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9c0 .7.4 1.3 1.5 1H21a2 2 0 1 1 0 4h-.1c-1.1 0-1.5.4-1.5 1Z"/>'
+ };
+
+ function svgEl(key){
+  const p=SVG_PATHS[key];if(!p)return null;
+  const t=document.createElement('template');
+  t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" class="tkis-m-ico">'+p+'</svg>';
+  return t.content.firstElementChild;
  }
- function swapSvg(container,key){
-  if(!container)return;
-  const fresh=createSvg(key);
-  if(!fresh)return;
-  const old=container.querySelector('svg');
-  if(old)old.replaceWith(fresh);
+ function setBtnIcon(btn,key,mode,label,danger){
+  if(!btn)return;
+  const s=svgEl(key);if(!s)return;
+  btn.dataset.tkisB1='1';
+  if(mode==='only'){
+   btn.classList.add('tkis-b1-only');
+   if(key==='refresh')btn.classList.add('tkis-b1-refresh');
+   if(label){btn.title=label;btn.setAttribute('aria-label',label);}
+   btn.replaceChildren(s);
+  }else{
+   btn.classList.add('tkis-b1-btn');
+   if(danger)btn.classList.add('tkis-b1-danger');
+   const sp=document.createElement('span');sp.textContent=label;
+   btn.replaceChildren(s,sp);
+  }
  }
 
- function upgradeStaticAreas(){
-  const navMap={home:'home',goJejak:'jejak',goAkademik:'akademik',goPBD:'pbd',goKoku:'koku',goDisiplin:'disiplin',goQuran:'quran',kmGo:'kesihatan',goEGuru:'eguru',adminCard:'admin'};
-  for(const [id,key] of Object.entries(navMap)){
-   document.querySelectorAll('[data-nav="'+id+'"] span:first-child').forEach(el=>swapSvg(el,key));
-   const card=document.getElementById(id);
-   if(card)swapSvg(card.querySelector('.module-icon'),key);
-  }
-  const topMap={tkisSidebarToggle:'panel',tkisProfileToggle:'user',tkisMyProfileOpen:'user',openPassword:'key',logout:'logout',adPassRefresh:'refresh',jejakRefresh:'refresh',adRefresh:'refresh',openReset:'key'};
-  for(const [id,key] of Object.entries(topMap)){
-   const el=document.getElementById(id);
-   if(el)swapSvg(el,key);
-  }
-  const adminCards=[
-   ['[data-ad="pengguna"]','jejak'],['[data-ad="tahun"]','calendar'],['[data-ad="kelas"]','userCog'],
-   ['#adClassOpen','school'],['#adSubjectOpen','quran'],['#adTransferOpen','swap'],
-   ['#tgSemua','pbd'],['#adCircleOpen','jejak'],['#adExcludedOpen','pdf']
+ function upgradeBatch1(){
+  // --- MODUL 1: JEJAK GURU ---
+  const jgHead=document.querySelector('#moduleJG .jg-header-icon');
+  if(jgHead&&!jgHead.dataset.tkisB1){const s=svgEl('users');if(s){jgHead.dataset.tkisB1='1';jgHead.replaceChildren(s);}}
+  const jgButtons=[
+   ['jejakRefresh','refresh','only','Muat semula jadual'],
+   ['jgOpenExit','doorOut','label','Rekod keluar'],
+   ['jgOpenLeave','calOff','label','Cuti guru'],
+   ['jgOpenReplace','replace','label','Jadual ganti'],
+   ['jgOpenSwap','swap','label','Pertukaran kelas'],
+   ['jgOpenGroup','calClock','label','Jadual Khas'],
+   ['jgOpenHistory','history','label','Sejarah']
   ];
-  adminCards.forEach(([sel,key])=>{
-   const el=document.querySelector('#moduleAdmin '+sel+' .module-icon');
-   if(el)swapSvg(el,key);
+  jgButtons.forEach(([id,key,mode,label])=>{
+   const b=document.getElementById(id);
+   if(b&&!b.dataset.tkisB1)setBtnIcon(b,key,mode,label,false);
+  });
+
+  // --- MODUL 2: PENTADBIRAN ---
+  const adHead=document.querySelector('#moduleAdmin .ad-head-icon');
+  if(adHead&&!adHead.dataset.tkisB1){const s=svgEl('settings');if(s){adHead.dataset.tkisB1='1';adHead.replaceChildren(s);}}
+  const adCardMap=[
+   ['[data-ad="pengguna"]','users'],['[data-ad="tahun"]','calendar'],['[data-ad="kelas"]','replace'],
+   ['#adClassOpen','school'],['#adSubjectOpen','book'],['#adTransferOpen','swap'],
+   ['#tgSemua','clipboard'],['#adCircleOpen','users'],['#adExcludedOpen','fileOff']
+  ];
+  adCardMap.forEach(([sel,key])=>{
+   const ico=document.querySelector('#moduleAdmin '+sel+' .module-icon');
+   if(ico&&!ico.dataset.tkisB1){const s=svgEl(key);if(s){ico.dataset.tkisB1='1';ico.replaceChildren(s);}}
   });
   document.querySelectorAll('#moduleAdmin .module-card').forEach(card=>{
-   const txt=(card.querySelector('strong')?.textContent||'').trim().toLowerCase();
    const ico=card.querySelector('.module-icon');
-   if(!ico)return;
-   if(txt.includes('takwim'))swapSvg(ico,'calendar');
-   else if(txt.includes('guru subjek'))swapSvg(ico,'eguru');
-   else if(txt.includes('kehadiran'))swapSvg(ico,'check');
-   else if(txt.includes('penerbitan'))swapSvg(ico,'send');
-   else if(txt.includes('makluman'))swapSvg(ico,'megaphone');
+   if(!ico||ico.dataset.tkisB1)return;
+   const txt=(card.querySelector('strong')?.textContent||'').toLowerCase();
+   const key=txt.includes('takwim')?'calendar':txt.includes('guru subjek')?'book':txt.includes('kehadiran')?'clipboard':txt.includes('penerbitan')?'send':txt.includes('makluman')?'megaphone':'';
+   if(key){const s=svgEl(key);if(s){ico.dataset.tkisB1='1';ico.replaceChildren(s);}}
+  });
+
+  // --- MODAL-MODAL JEJAK GURU & PENTADBIRAN SAHAJA ---
+  const scopedIds=['moduleAdmin','moduleJG','jgExitDialog','jgLeaveDialog','jgReplaceDialog','jgSwapDialog','jgGroupDialog','jgHistoryDialog','adNewProfileDialog','adCreateDialog','adRolesDialog','adCalendarDialog','adTransferDialog','adClassDialog','adArchiveDialog','adPromoteDialog','adYearDialog','adDialog','subjectMaster','adPassDialog'];
+  const adViewDlg=document.getElementById('adView')?.closest('dialog');
+  const roots=scopedIds.map(id=>document.getElementById(id)).filter(Boolean);
+  if(adViewDlg)roots.push(adViewDlg);
+
+  roots.forEach(root=>{
+   root.querySelectorAll('button').forEach(btn=>{
+    if(btn.dataset.tkisB1==='1'||btn.classList.contains('module-card')||btn.classList.contains('back-link')||btn.classList.contains('users-action')||btn.closest('.tkis-hub-tabs'))return;
+    const raw=(btn.textContent||'').replace(/\s+/g,' ').trim();
+    const low=raw.toLowerCase();
+    if(btn.classList.contains('modal-close')||raw==='×'||raw==='✕'||low==='tutup'){
+     setBtnIcon(btn,'x','only',btn.getAttribute('aria-label')||'Tutup',false);return;
+    }
+    if(raw==='↻'||low==='muat semula'||low.startsWith('muat semula ')){
+     setBtnIcon(btn,'refresh','only',raw==='↻'?'Muat semula':raw,false);return;
+    }
+    if(!raw||raw.length>42)return;
+    if(low.startsWith('simpan'))setBtnIcon(btn,'save','label',raw,false);
+    else if(low.startsWith('batal'))setBtnIcon(btn,'cancel','label',raw,false);
+    else if(low.startsWith('＋')||low.startsWith('+')||low.startsWith('tambah')||low.startsWith('daftar')||low.startsWith('cipta'))setBtnIcon(btn,'plus','label',raw.replace(/^[＋+]\s*/,''),false);
+    else if(low.startsWith('padam')||low.startsWith('buang'))setBtnIcon(btn,'trash','label',raw,true);
+    else if(low==='edit'||low.startsWith('edit '))setBtnIcon(btn,'edit','label',raw,false);
+    else if(low==='cari'||low.startsWith('cari '))setBtnIcon(btn,'search','label',raw,false);
+    else if(low.startsWith('arkib'))setBtnIcon(btn,'archive','label',raw,false);
+    else if(low.startsWith('naik kelas'))setBtnIcon(btn,'promote','label',raw,false);
+    else if(low.startsWith('tukar kelas'))setBtnIcon(btn,'swap','label',raw,false);
+    else if(low.startsWith('reset'))setBtnIcon(btn,'key','label',raw,false);
+    else if(low.startsWith('import'))setBtnIcon(btn,'upload','label',raw,false);
+   });
   });
  }
 
- function classifyButton(btn){
-  if(!btn||btn.dataset.tkisIcoDone==='1'||btn.classList.contains('module-card')||btn.classList.contains('tkis-nav-button')||btn.classList.contains('back-link')||btn.closest('.tkis-hub-tabs'))return null;
-  const raw=(btn.textContent||'').replace(/\s+/g,' ').trim();
-  const low=raw.toLowerCase();
-  // 1. Ikon sahaja: Tutup & Refresh / Muat semula
-  if(btn.classList.contains('modal-close')||raw==='×'||raw==='✕'||low==='tutup'){
-   return {mode:'only',icon:'x',label:btn.getAttribute('aria-label')||'Tutup'};
-  }
-  if(raw==='↻'||low==='muat semula'||low.startsWith('muat semula ')||low==='refresh'){
-   return {mode:'only',icon:'refresh',label:raw==='↻'?'Muat semula':raw,extra:'tkis-ico-refresh'};
-  }
-  if(!raw||raw.length>48||btn.classList.contains('users-action')||btn.classList.contains('tkis-icon-btn')||btn.dataset.quranIcon||btn.dataset.prestasiIcon)return null;
-  // 2. Ikon moden + label ringkas
-  if(low.startsWith('←')||low==='kembali'||low.startsWith('kembali '))return {mode:'label',icon:'back',text:raw.replace(/^←\s*/,'')};
-  if(low.startsWith('simpan')||low==='semak dan simpan')return {mode:'label',icon:'save',text:raw};
-  if(low.startsWith('batal')||low==='ya, batalkan rekod')return {mode:'label',icon:'cancel',text:raw};
-  if(low.startsWith('cetak')||low.includes('print'))return {mode:'label',icon:'printer',text:raw};
-  if(low.includes('excel'))return {mode:'label',icon:'excel',text:raw};
-  if(low.includes('word')||low.includes('docx')||low.includes('pdf'))return {mode:'label',icon:'pdf',text:raw};
-  if(low.startsWith('muat turun'))return {mode:'label',icon:'download',text:raw};
-  if(low.startsWith('padam')||low.startsWith('buang'))return {mode:'label',icon:'trash',text:raw,danger:true};
-  if(low.startsWith('＋')||low.startsWith('+')||low.startsWith('tambah')||low.startsWith('daftar')||low.startsWith('cipta'))return {mode:'label',icon:'plus',text:raw.replace(/^[＋+]\s*/,'')};
-  if(low.startsWith('hantar'))return {mode:'label',icon:'send',text:raw};
-  if(low.startsWith('sahkan'))return {mode:'label',icon:'check',text:raw};
-  if(low==='cari'||low.startsWith('cari '))return {mode:'label',icon:'search',text:raw};
-  if(low.startsWith('salin'))return {mode:'label',icon:'copy',text:raw};
-  if(low.startsWith('edit')||low.startsWith('kemas kini')||low.startsWith('kemaskini')||low.startsWith('buka dan edit'))return {mode:'label',icon:'edit',text:raw};
-  if(low.startsWith('semak pratonton')||low.startsWith('pratonton')||low==='lihat semua'||low.startsWith('lihat '))return {mode:'label',icon:'eye',text:raw};
-  if(low.startsWith('arkib'))return {mode:'label',icon:'archive',text:raw};
-  if(low.startsWith('naik kelas'))return {mode:'label',icon:'promote',text:raw};
-  if(low.startsWith('tukar kelas')||low.startsWith('pertukaran'))return {mode:'label',icon:'swap',text:raw};
-  if(low.startsWith('reset'))return {mode:'label',icon:'key',text:raw};
-  if(low.startsWith('import'))return {mode:'label',icon:'upload',text:raw};
-  if(low.startsWith('jana'))return {mode:'label',icon:'sparkles',text:raw};
-  if(low.startsWith('peranan'))return {mode:'label',icon:'userCog',text:raw};
-  if(low==='aktifkan'||low==='nyahaktif')return {mode:'label',icon:'power',text:raw};
-  return null;
- }
-
- function upgradeButtons(root){
-  const list=(root||document).querySelectorAll('button');
-  for(const btn of list){
-   const spec=classifyButton(btn);
-   if(!spec)continue;
-   const svg=createSvg(spec.icon);
-   if(!svg)continue;
-   btn.dataset.tkisIcoDone='1';
-   if(spec.mode==='only'){
-    btn.classList.add('tkis-ico-only');
-    if(spec.extra)btn.classList.add(spec.extra);
-    if(!btn.title)btn.title=spec.label;
-    if(!btn.getAttribute('aria-label'))btn.setAttribute('aria-label',spec.label);
-    btn.replaceChildren(svg);
-   }else{
-    btn.classList.add('tkis-ico-btn');
-    if(spec.danger)btn.classList.add('tkis-ico-danger');
-    const span=document.createElement('span');
-    span.textContent=spec.text;
-    btn.replaceChildren(svg,span);
-   }
-  }
- }
-
- let rafId=0;
- function runAll(){
-  upgradeStaticAreas();
-  upgradeButtons(document);
-  if(typeof tkisLucideActionIcon==='function'){
-   document.querySelectorAll('[data-quran-icon]').forEach(b=>tkisLucideActionIcon(b,b.dataset.quranIcon,'quran-action-icon'));
-   document.querySelectorAll('[data-prestasi-icon]').forEach(b=>tkisLucideActionIcon(b,b.dataset.prestasiIcon,'prestasi-action-icon'));
-  }
- }
- window.tkisLucide=runAll;
- runAll();
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',runAll);
- const obs=new MutationObserver(()=>{
-  if(rafId)return;
-  rafId=requestAnimationFrame(()=>{rafId=0;upgradeButtons(document);});
- });
+ let raf=0;
+ upgradeBatch1();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',upgradeBatch1);
+ const obs=new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;upgradeBatch1();});});
  if(document.body)obs.observe(document.body,{childList:true,subtree:true});
 })();
-</script><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onload="if(window.tkisLucide)window.tkisLucide();if(window.tkisUI&&tkisUI.decorate)tkisUI.decorate(document);"></script><script>(function(){const btn=document.getElementById('tkisProfileToggle'),menu=document.getElementById('tkisProfileMenu');if(!btn||!menu)return;function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false')}btn.addEventListener('click',function(){const open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))});menu.addEventListener('click',function(e){if(e.target.closest('#tkisMyProfileOpen,#openPassword'))close()});document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){close();btn.focus()}});document.getElementById('logout').addEventListener('click',close)})();</script><style>
+</script><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onload="tkisLucide()"></script><script>(function(){const btn=document.getElementById('tkisProfileToggle'),menu=document.getElementById('tkisProfileMenu');if(!btn||!menu)return;function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false')}btn.addEventListener('click',function(){const open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))});menu.addEventListener('click',function(e){if(e.target.closest('#tkisMyProfileOpen,#openPassword'))close()});document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){close();btn.focus()}});document.getElementById('logout').addEventListener('click',close)})();</script><style>
 /* Saiz skrin penuh untuk semua popup Portal TKIS. */
 html body :is(dialog, [role="dialog"].tkis-popup):is(#lpAlertDialog, dialog, .tkis-popup):not([hidden]) {
   box-sizing: border-box;
