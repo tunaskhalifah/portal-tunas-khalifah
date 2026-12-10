@@ -351,6 +351,8 @@ html body .tkis-request-skeleton{position:relative;inset:auto;display:grid;gap:8
 html body .tkis-request-skeleton span~span{display:block}
 @media(prefers-reduced-motion:reduce){html body .tkis-field-pending,html body select.tkis-text-skeleton{animation:none!important;background-position:center bottom!important}}
 </style>
+<link rel="icon" type="image/png" href="https://i.postimg.cc/wjWjzhGM/png-20220506-181857-0000-%281%29.png">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/wjWjzhGM/png-20220506-181857-0000-%281%29.png">
 </head><body><div class="tkis-skeleton-screen" role="status" aria-label="Memuatkan portal"><div class="tkis-skeleton-shell"><div class="tkis-skeleton-header"><span class="tkis-sk-line" style="width:180px"></span><span class="tkis-sk-icon"></span></div><div class="tkis-skeleton-hero"><span class="tkis-sk-line tkis-sk-short"></span><span class="tkis-sk-line tkis-sk-mid" style="height:24px"></span><span class="tkis-sk-line tkis-sk-long"></span></div><div class="tkis-skeleton-grid"><div class="tkis-skeleton-card"><span class="tkis-sk-icon"></span><span class="tkis-sk-line tkis-sk-long"></span><span class="tkis-sk-line tkis-sk-mid"></span></div><div class="tkis-skeleton-card"><span class="tkis-sk-icon"></span><span class="tkis-sk-line tkis-sk-long"></span><span class="tkis-sk-line tkis-sk-mid"></span></div><div class="tkis-skeleton-card"><span class="tkis-sk-icon"></span><span class="tkis-sk-line tkis-sk-long"></span><span class="tkis-sk-line tkis-sk-mid"></span></div><div class="tkis-skeleton-card"><span class="tkis-sk-icon"></span><span class="tkis-sk-line tkis-sk-long"></span><span class="tkis-sk-line tkis-sk-mid"></span></div><div class="tkis-skeleton-card"><span class="tkis-sk-icon"></span><span class="tkis-sk-line tkis-sk-long"></span><span class="tkis-sk-line tkis-sk-mid"></span></div><div class="tkis-skeleton-card"><span class="tkis-sk-icon"></span><span class="tkis-sk-line tkis-sk-long"></span><span class="tkis-sk-line tkis-sk-mid"></span></div><div class="tkis-skeleton-card"><span class="tkis-sk-icon"></span><span class="tkis-sk-line tkis-sk-long"></span><span class="tkis-sk-line tkis-sk-mid"></span></div><div class="tkis-skeleton-card"><span class="tkis-sk-icon"></span><span class="tkis-sk-line tkis-sk-long"></span><span class="tkis-sk-line tkis-sk-mid"></span></div></div></div></div><main class="wrap"><div class="box">
 <div id="login" class="login-panel">
   <div class="login-brand"><img class="login-school-logo" src="https://i.postimg.cc/wjWjzhGM/png-20220506-181857-0000-%281%29.png" alt="Logo Tunas Khalifah Islamic School" width="62" height="62"><div><strong>TUNAS KHALIFAH ISLAMIC SCHOOL</strong><span>BERILMU - BERTAKWA - BERISTIQAMAH</span></div></div>
@@ -8383,6 +8385,12 @@ html[data-theme="dark"] #moduleAdmin .module-grid.admin-group-grid>button.module
   if(!btn)return;
   const s=svgEl(key);if(!s)return;
   btn.dataset.tkisB1='1';
+  if(btn.querySelector('strong, small')){
+   const existingSvg=btn.querySelector('svg');
+   if(existingSvg)existingSvg.replaceWith(s);
+   else btn.prepend(s);
+   return;
+  }
   if(mode==='only'){
    btn.classList.add('tkis-b1-only');
    if(key==='refresh')btn.classList.add('tkis-b1-refresh');
@@ -8470,7 +8478,7 @@ html[data-theme="dark"] #moduleAdmin .module-grid.admin-group-grid>button.module
 
   roots.forEach(root=>{
    root.querySelectorAll('button').forEach(btn=>{
-    if(btn.dataset.tkisB1==='1'||btn.classList.contains('module-card')||btn.classList.contains('back-link')||btn.classList.contains('users-action')||btn.closest('.tkis-hub-tabs'))return;
+    if(btn.dataset.tkisB1==='1'||btn.classList.contains('module-card')||btn.classList.contains('back-link')||btn.classList.contains('users-action')||btn.closest('.tkis-hub-tabs')||btn.querySelector('strong, small'))return;
     const raw=(btn.textContent||'').replace(/\s+/g,' ').trim();
     const low=raw.toLowerCase();
     if(btn.classList.contains('modal-close')||raw==='×'||raw==='✕'||low==='tutup'){
