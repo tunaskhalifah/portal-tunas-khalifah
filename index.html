@@ -8291,9 +8291,148 @@ const list=$('klList');new MutationObserver(()=>{if(list.querySelector('.kl-skel
  if(heading)heading.textContent='Rekod latihan sekolah';
 })();
 </script>
+<style>
+.tkis-ico-svg{width:16px;height:16px;flex:none;display:inline-block;vertical-align:middle;stroke-width:1.95}
+button.tkis-ico-only{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:38px!important;min-width:38px!important;height:38px!important;padding:0!important;border-radius:10px!important;line-height:1!important}
+button.tkis-ico-only .tkis-ico-svg{width:18px;height:18px}
+button.modal-close.tkis-ico-only{width:36px!important;min-width:36px!important;height:36px!important;border-radius:10px!important}
+button.tkis-ico-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.tkis-ico-btn.back-link{justify-content:flex-start}
+button.tkis-ico-refresh:hover .tkis-ico-svg{transform:rotate(90deg);transition:transform .28s ease}
+button.tkis-ico-danger{color:#b42318}
+html[data-theme="dark"] button.tkis-ico-danger{color:#fda29b}
+</style>
 <script>
-function tkisLucide(){if(!window.lucide)return;const map={home:'House',goJejak:'UsersRound',goAkademik:'GraduationCap',goPBD:'ClipboardCheck',goKoku:'Trophy',goDisiplin:'ShieldCheck',goQuran:'BookOpen',kmGo:'HeartPulse',goEGuru:'UserRound',adminCard:'Settings'};function set(el,name){const icon=lucide.icons[name];if(!el||!icon)return;const old=el.querySelector('svg');if(!old)return;const fresh=lucide.createElement(icon);fresh.setAttribute('aria-hidden','true');old.replaceWith(fresh)}for(const [key,name] of Object.entries(map)){document.querySelectorAll('[data-nav="'+key+'"] span:first-child').forEach(el=>set(el,name));const card=document.getElementById(key);if(card)set(card.querySelector('.module-icon'),name)}}
-if(window.lucide)tkisLucide();
+(function(){
+ function makeIcon(name,cls){
+  if(!window.lucide||!lucide.icons||!lucide.icons[name])return null;
+  const el=lucide.createElement(lucide.icons[name]);
+  el.setAttribute('aria-hidden','true');
+  el.setAttribute('stroke-width','1.9');
+  if(cls)el.classList.add(...cls.split(' '));
+  return el;
+ }
+ function swapSvg(container,name){
+  const fresh=makeIcon(name);
+  if(!container||!fresh)return;
+  const old=container.querySelector('svg');
+  if(old)old.replaceWith(fresh);
+ }
+ function upgradeStaticAreas(){
+  const navMap={home:'House',goJejak:'UsersRound',goAkademik:'GraduationCap',goPBD:'ClipboardCheck',goKoku:'Trophy',goDisiplin:'ShieldCheck',goQuran:'BookOpen',kmGo:'HeartPulse',goEGuru:'UserRound',adminCard:'Settings'};
+  for(const [key,name] of Object.entries(navMap)){
+   document.querySelectorAll('[data-nav="'+key+'"] span:first-child').forEach(el=>swapSvg(el,name));
+   const card=document.getElementById(key);
+   if(card)swapSvg(card.querySelector('.module-icon'),name);
+  }
+  const topMap={tkisSidebarToggle:'PanelLeft',tkisProfileToggle:'UserCircle',tkisMyProfileOpen:'User',openPassword:'KeyRound',logout:'LogOut',adPassRefresh:'RefreshCw',jejakRefresh:'RefreshCw',adRefresh:'RefreshCw',openReset:'KeyRound'};
+  for(const [id,name] of Object.entries(topMap)){
+   const el=document.getElementById(id);
+   if(el)swapSvg(el,name);
+  }
+  const adminCards=[
+   ['[data-ad="pengguna"]','Users'],['[data-ad="tahun"]','CalendarRange'],['[data-ad="kelas"]','UserCheck'],
+   ['#adClassOpen','School'],['#adSubjectOpen','BookOpen'],['#adTransferOpen','ArrowLeftRight'],
+   ['#tgSemua','ClipboardList'],['#adCircleOpen','UsersRound'],['#adExcludedOpen','FileMinus2']
+  ];
+  adminCards.forEach(([sel,name])=>{
+   const el=document.querySelector('#moduleAdmin '+sel+' .module-icon');
+   if(el)swapSvg(el,name);
+  });
+  document.querySelectorAll('#moduleAdmin .module-card').forEach(card=>{
+   const txt=(card.querySelector('strong')?.textContent||'').trim().toLowerCase();
+   const ico=card.querySelector('.module-icon');
+   if(!ico)return;
+   if(txt.includes('takwim'))swapSvg(ico,'CalendarDays');
+   else if(txt.includes('guru subjek'))swapSvg(ico,'BookUser');
+   else if(txt.includes('kehadiran'))swapSvg(ico,'CalendarCheck2');
+   else if(txt.includes('penerbitan'))swapSvg(ico,'Send');
+   else if(txt.includes('makluman'))swapSvg(ico,'Megaphone');
+  });
+ }
+ function classifyButton(btn){
+  if(!btn||btn.dataset.tkisIcoDone==='1'||btn.classList.contains('module-card')||btn.closest('.tkis-hub-tabs'))return;
+  const raw=(btn.textContent||'').replace(/\s+/g,' ').trim();
+  const low=raw.toLowerCase();
+  if(!raw){
+   if(btn.classList.contains('modal-close'))return {mode:'only',icon:'X',label:btn.getAttribute('aria-label')||'Tutup'};
+   return null;
+  }
+  if(raw.length>48)return null;
+  // 1. Icon-only: Tutup & Refresh / Muat semula
+  if(btn.classList.contains('modal-close')||raw==='×'||raw==='✕'||low==='tutup'){
+   return {mode:'only',icon:'X',label:btn.getAttribute('aria-label')||'Tutup'};
+  }
+  if(raw==='↻'||low==='muat semula'||low.startsWith('muat semula ')||low==='refresh'){
+   return {mode:'only',icon:'RefreshCw',label:raw==='↻'?'Muat semula':raw,extra:'tkis-ico-refresh'};
+  }
+  // If button already has an SVG icon (like custom icon-only row buttons), leave intact
+  if(btn.querySelector('svg'))return null;
+  // 2. Icon + clean concise label
+  if(low.startsWith('←')||low==='kembali'||low.startsWith('kembali '))return {mode:'label',icon:'ArrowLeft',text:raw.replace(/^←\s*/,'')};
+  if(low.startsWith('simpan')||low==='semak dan simpan')return {mode:'label',icon:'Save',text:raw};
+  if(low.startsWith('batal')||low==='ya, batalkan rekod')return {mode:'label',icon:'XCircle',text:raw};
+  if(low.startsWith('cetak')||low.includes('print'))return {mode:'label',icon:'Printer',text:raw};
+  if(low.includes('excel'))return {mode:'label',icon:'FileSpreadsheet',text:raw};
+  if(low.includes('word')||low.includes('docx'))return {mode:'label',icon:'FileText',text:raw};
+  if(low.includes('pdf'))return {mode:'label',icon:'FileText',text:raw};
+  if(low.startsWith('muat turun'))return {mode:'label',icon:'Download',text:raw};
+  if(low.startsWith('padam')||low.startsWith('buang'))return {mode:'label',icon:'Trash2',text:raw,danger:true};
+  if(low.startsWith('＋')||low.startsWith('+')||low.startsWith('tambah')||low.startsWith('daftar')||low.startsWith('cipta'))return {mode:'label',icon:'Plus',text:raw.replace(/^[＋+]\s*/,'')};
+  if(low.startsWith('hantar'))return {mode:'label',icon:'Send',text:raw};
+  if(low.startsWith('sahkan'))return {mode:'label',icon:'CheckCheck',text:raw};
+  if(low==='cari'||low.startsWith('cari '))return {mode:'label',icon:'Search',text:raw};
+  if(low.startsWith('salin'))return {mode:'label',icon:'Copy',text:raw};
+  if(low.startsWith('edit')||low.startsWith('kemas kini')||low.startsWith('kemaskini')||low.startsWith('buka dan edit'))return {mode:'label',icon:'Pencil',text:raw};
+  if(low.startsWith('semak pratonton')||low.startsWith('pratonton')||low==='lihat semua'||low.startsWith('lihat '))return {mode:'label',icon:'Eye',text:raw};
+  if(low.startsWith('arkib'))return {mode:'label',icon:'Archive',text:raw};
+  if(low.startsWith('naik kelas'))return {mode:'label',icon:'ArrowUpCircle',text:raw};
+  if(low.startsWith('tukar kelas')||low.startsWith('pertukaran'))return {mode:'label',icon:'ArrowLeftRight',text:raw};
+  if(low.startsWith('reset'))return {mode:'label',icon:'KeyRound',text:raw};
+  if(low.startsWith('import'))return {mode:'label',icon:'Upload',text:raw};
+  if(low.startsWith('jana'))return {mode:'label',icon:'Sparkles',text:raw};
+  if(low.startsWith('peranan'))return {mode:'label',icon:'UserCog',text:raw};
+  if(low==='aktifkan'||low==='nyahaktif')return {mode:'label',icon:'Power',text:raw};
+  return null;
+ }
+ function upgradeButtons(root){
+  if(!window.lucide||!lucide.icons)return;
+  const list=(root||document).querySelectorAll('button');
+  for(const btn of list){
+   const spec=classifyButton(btn);
+   if(!spec)continue;
+   const svg=makeIcon(spec.icon,'tkis-ico-svg');
+   if(!svg)continue;
+   btn.dataset.tkisIcoDone='1';
+   if(spec.mode==='only'){
+    btn.classList.add('tkis-ico-only');
+    if(spec.extra)btn.classList.add(spec.extra);
+    if(!btn.title)btn.title=spec.label;
+    if(!btn.getAttribute('aria-label'))btn.setAttribute('aria-label',spec.label);
+    btn.replaceChildren(svg);
+   }else{
+    btn.classList.add('tkis-ico-btn');
+    if(spec.danger)btn.classList.add('tkis-ico-danger');
+    const span=document.createElement('span');
+    span.textContent=spec.text;
+    btn.replaceChildren(svg,span);
+   }
+  }
+ }
+ let rafId=0;
+ function runAll(){
+  if(!window.lucide)return;
+  upgradeStaticAreas();
+  upgradeButtons(document);
+ }
+ window.tkisLucide=runAll;
+ if(window.lucide)runAll();
+ const obs=new MutationObserver(()=>{
+  if(rafId||!window.lucide)return;
+  rafId=requestAnimationFrame(()=>{rafId=0;upgradeButtons(document);});
+ });
+ if(document.body)obs.observe(document.body,{childList:true,subtree:true});
+})();
 </script><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onload="tkisLucide()"></script><script>(function(){const btn=document.getElementById('tkisProfileToggle'),menu=document.getElementById('tkisProfileMenu');if(!btn||!menu)return;function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false')}btn.addEventListener('click',function(){const open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))});menu.addEventListener('click',function(e){if(e.target.closest('#tkisMyProfileOpen,#openPassword'))close()});document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){close();btn.focus()}});document.getElementById('logout').addEventListener('click',close)})();</script><style>
 /* Saiz skrin penuh untuk semua popup Portal TKIS. */
 html body :is(dialog, [role="dialog"].tkis-popup):is(#lpAlertDialog, dialog, .tkis-popup):not([hidden]) {
