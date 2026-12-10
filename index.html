@@ -8468,6 +8468,10 @@ html[data-theme="dark"] button.tkis-ico-danger{color:#fda29b!important;border-co
  function runAll(){
   upgradeStaticAreas();
   upgradeButtons(document);
+  if(typeof tkisLucideActionIcon==='function'){
+   document.querySelectorAll('[data-quran-icon]').forEach(b=>tkisLucideActionIcon(b,b.dataset.quranIcon,'quran-action-icon'));
+   document.querySelectorAll('[data-prestasi-icon]').forEach(b=>tkisLucideActionIcon(b,b.dataset.prestasiIcon,'prestasi-action-icon'));
+  }
  }
  window.tkisLucide=runAll;
  runAll();
@@ -8478,7 +8482,7 @@ html[data-theme="dark"] button.tkis-ico-danger{color:#fda29b!important;border-co
  });
  if(document.body)obs.observe(document.body,{childList:true,subtree:true});
 })();
-</script><script>(function(){const btn=document.getElementById('tkisProfileToggle'),menu=document.getElementById('tkisProfileMenu');if(!btn||!menu)return;function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false')}btn.addEventListener('click',function(){const open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))});menu.addEventListener('click',function(e){if(e.target.closest('#tkisMyProfileOpen,#openPassword'))close()});document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){close();btn.focus()}});document.getElementById('logout').addEventListener('click',close)})();</script><style>
+</script><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onload="if(window.tkisLucide)window.tkisLucide();if(window.tkisUI&&tkisUI.decorate)tkisUI.decorate(document);"></script><script>(function(){const btn=document.getElementById('tkisProfileToggle'),menu=document.getElementById('tkisProfileMenu');if(!btn||!menu)return;function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false')}btn.addEventListener('click',function(){const open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))});menu.addEventListener('click',function(e){if(e.target.closest('#tkisMyProfileOpen,#openPassword'))close()});document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){close();btn.focus()}});document.getElementById('logout').addEventListener('click',close)})();</script><style>
 /* Saiz skrin penuh untuk semua popup Portal TKIS. */
 html body :is(dialog, [role="dialog"].tkis-popup):is(#lpAlertDialog, dialog, .tkis-popup):not([hidden]) {
   box-sizing: border-box;
