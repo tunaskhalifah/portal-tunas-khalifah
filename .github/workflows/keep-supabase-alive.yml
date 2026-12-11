@@ -12,6 +12,5 @@ jobs:
     steps:
       - name: Ping Supabase Database
         run: |
-          curl -fsS "https://bcpvceseewwxsftdmwdj.supabase.co/rest/v1/tahun_akademik?select=tahun&limit=1" \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
+          curl -fsS "https://bcpvceseewwxsftdmwdj.supabase.co/rest/v1/kelas?select=id_kelas&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}"
