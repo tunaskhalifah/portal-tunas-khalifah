@@ -1,0 +1,17 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Jalan setiap 3 hari pada jam 9:00 pagi waktu Malaysia (01:00 UTC)
+    - cron: '0 1 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Database
+        run: |
+          curl -fsS "https://bcpvceseewwxsftdmwdj.supabase.co/rest/v1/tahun_akademik?select=tahun&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
