@@ -2017,32 +2017,118 @@ function prThisYear(){return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kua
 const prPhaseCardCache=new Map();
 const prPhaseCardRequests=new Map();
 function prShowPhaseCards(access,host){
- const year=$(access?'prReleaseYear':'prPhaseYear'),pick=$(access?'prReleasePhase':'prPhaseChoose'),key=pick.id+'Cards';let list=host.querySelector('#'+key);if(!list){list=document.createElement('div');list.id=key;list.className='pr-phase-cards';
- const heading=document.createElement('h3');heading.textContent=access?'Jadual akses keputusan':'Fasa penilaian & guru';heading.className='pr-phase-cards-title';
- const section=document.createElement('section');section.append(heading,list);section.className='pr-phase-overview';host.append(section);}
+ const key='prUnifiedPhaseCards';
+ let list=host.querySelector('#'+key);
+ if(!list){
+  list=document.createElement('div');list.id=key;list.className='pr-phase-cards pr-v2-grid';
+  const heading=document.createElement('h3');heading.textContent='Fasa penilaian & akses keputusan';heading.className='pr-phase-cards-title';
+  const section=document.createElement('section');section.append(heading,list);section.className='pr-phase-overview';host.append(section);
+ }
  const t=token,seq=String(Number(list.dataset.seq||0)+1);list.dataset.seq=seq;
  const current=()=>list.isConnected&&token===t&&list.dataset.seq===seq;
- const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el;};
+ const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined&&text!==null)el.textContent=text;if(cls)el.className=cls;return el;};
  const cacheKey=t;
  const cached=prPhaseCardCache.get(cacheKey);
  const format=date=>String(date||'').split('-').reverse().join('/')||'—';
- function render({year:y,rows}){list.replaceChildren();list.parentElement.hidden=!rows.length;
- rows.forEach(p=>{const card=node('article',''),title=node('strong',p.nama),badge=node('small',p.status),members=node('details','');members.append(node('summary',p.guru.length+' guru terlibat'));badge.dataset.status=p.status;const ul=node('ul','');p.guru.forEach(g=>ul.append(node('li',g)));members.append(ul);card.append(title,badge,node('p','Tempoh · '+format(p.mula)+' – '+format(p.tamat)),members);
- if(!access&&!p.open){
-  const manage=node('details','');manage.append(node('summary','Urus guru terlibat'));
-  const apply=(id,add,button)=>{if(!id)return;if(!add&&!confirm('Kecualikan guru ini daripada kemajuan fasa? Rekod markah dikekalkan.'))return;button.disabled=true;
-   tkisUiRun().withFailureHandler(e=>{if(current()){button.disabled=false;$('prPhaseMsg').textContent=err(e);}}).withSuccessHandler(()=>{if(current())prShowPhaseCards(access,host,y);}).prManagePhaseTeachers(t,y,p.id,id,add);
-  };
-  for(const [label,items,add] of [['Tambah guru',p.candidates,true],['Kecualikan guru',p.guruIds.map((id,i)=>({id,nama:p.guru[i]})),false]]){
-   const wrap=node('label',label),select=node('select',''),button=node('button',label);select.add(new Option('Pilih guru',''));items.forEach(g=>select.add(new Option(g.nama,g.id)));button.type='button';button.disabled=true;select.onchange=()=>{button.disabled=!select.value;};button.onclick=()=>apply(select.value,add,button);wrap.append(select);manage.append(wrap,button);
-  }card.append(manage);
- }
+ const formatDT=v=>{const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}:\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]+' · '+m[4]:String(v||'').slice(0,16).replace('T',' ');};
+ const refresh=()=>{prPhaseCardCache.delete(cacheKey);prShowPhaseCards(false,host);};
+ function render({year:y,rows}){
+  list.replaceChildren();list.parentElement.hidden=!rows.length;
+  rows.forEach(p=>{
+   const card=node('article','','pr-v2-card'+(p.open?' is-open':''));
+   // Header row: title + date on left, status badge on right
+   const head=node('div','','pr-v2-head');
+   const headLeft=node('div','','pr-v2-title-wrap');
+   headLeft.append(node('h4',p.nama,'pr-v2-title'));
+   const period=node('div','','pr-v2-period');
+   period.innerHTML='<i data-lucide="calendar-range"></i><span>'+format(p.mula)+' – '+format(p.tamat)+'</span>';
+   headLeft.append(period);
+   const badge=node('span',p.status,'pr-v2-status');badge.dataset.status=p.status;
+   head.append(headLeft,badge);
+   card.append(head);
 
- if(access)card.append(node('p',p.open?'Akses telah dibuka':p.start?'Akses dijadualkan · '+p.start.slice(0,16).replace('T',' '):'Akses belum dijadualkan'));
- const edit=node('button',access?'Edit akses':'Edit fasa');edit.type='button';edit.disabled=access?p.open:p.locked;edit.onclick=()=>{year.value=y;showModal(access?'prReleaseDialog':'prPhaseDialog');if(access)prReleaseRefresh(p.id);else prPhaseYearLoad(p.id);};card.append(edit);
- const del=node('button',access?'Batalkan jadual akses':'Padam fasa');del.type='button';del.disabled=access?(p.open||!p.start):p.locked;del.onclick=()=>{if(!confirm(del.textContent+' untuk '+p.nama+'?'))return;del.disabled=true;const run=tkisUiRun().withFailureHandler(e=>{if(current()){del.disabled=false;$(access?'prReleaseMsg':'prPhaseMsg').textContent=err(e);}}).withSuccessHandler(()=>{if(current())prShowPhaseCards(access,host,y);});if(access)run.prReleaseSave(t,{tahun:y,fasa:p.id,start:''});else run.prRemoveEmptyPhase(t,y,p.id);};card.append(del);list.append(card);});}
+   // 2-col metadata strip: Guru terlibat + Akses keputusan
+   const meta=node('div','','pr-v2-meta');
+   const mGuru=node('button','','pr-v2-meta-btn');mGuru.type='button';
+   mGuru.innerHTML='<i data-lucide="users"></i><span><strong>'+p.guru.length+'</strong> guru terlibat</span><i data-lucide="chevron-down" class="pr-v2-chev"></i>';
+   const mAkses=node('div','','pr-v2-access '+(p.open?'is-open':p.start?'is-sched':'is-none'));
+   const aksesTxt=p.open?'Akses dibuka':p.start?'Dijadualkan · '+formatDT(p.start):'Akses belum dijadualkan';
+   mAkses.innerHTML='<i data-lucide="'+(p.open?'unlock':'clock-3')+'"></i><span>'+aksesTxt+'</span>';
+   meta.append(mGuru,mAkses);
+   card.append(meta);
+
+   // Collapsible teacher drawer (pill chips + Urus guru terlibat if !p.open)
+   const drawer=node('div','','pr-v2-drawer');drawer.hidden=true;
+   const chips=node('div','','pr-v2-chips');
+   p.guru.forEach(g=>chips.append(node('span',g,'pr-v2-chip')));
+   drawer.append(chips);
+   if(!p.open){
+    const mgr=node('div','','pr-v2-mgr');
+    const apply=(id,add,button)=>{
+     if(!id)return;
+     if(!add&&!confirm('Kecualikan guru ini daripada kemajuan fasa? Rekod markah dikekalkan.'))return;
+     button.disabled=true;
+     tkisUiRun().withFailureHandler(e=>{if(current()){button.disabled=false;$('prPhaseMsg').textContent=err(e);}}).withSuccessHandler(()=>{if(current())refresh();}).prManagePhaseTeachers(t,y,p.id,id,add);
+    };
+    for(const [label,items,add] of [['Tambah guru',p.candidates||[],true],['Kecualikan guru',(p.guruIds||[]).map((id,i)=>({id,nama:p.guru[i]})),false]]){
+     if(!items.length)continue;
+     const row=node('div','','pr-v2-mgr-row');
+     const select=document.createElement('select');select.setAttribute('aria-label',label);select.add(new Option(label+'…',''));
+     items.forEach(g=>select.add(new Option(g.nama,g.id)));
+     const btn=node('button',add?'Tambah':'Kecualikan',add?'secondary':'secondary pr-v2-danger-soft');
+     btn.type='button';btn.disabled=true;
+     select.onchange=()=>{btn.disabled=!select.value;};
+     btn.onclick=()=>apply(select.value,add,btn);
+     row.append(select,btn);mgr.append(row);
+    }
+    if(mgr.children.length)drawer.append(mgr);
+   }
+   mGuru.onclick=()=>{const openNow=drawer.hidden;drawer.hidden=!openNow;mGuru.classList.toggle('expanded',openNow);};
+   card.append(drawer);
+
+   // Clean action footer: Isi markah (primary), Edit akses / Edit fasa, + actionable danger buttons only
+   const foot=node('div','','pr-v2-foot');
+   const leftActs=node('div','','pr-v2-act-group');
+   const rightActs=node('div','','pr-v2-act-group');
+
+   const markBtn=node('button','','pr-v2-btn pr-v2-primary');markBtn.type='button';
+   markBtn.innerHTML='<i data-lucide="clipboard-check"></i><span>Isi markah</span>';
+   markBtn.onclick=()=>{prmLoaded=null;showModal('prMarkDialog');$('prMarkYear').value=y;prMarkYearLoad(p.id);};
+   leftActs.append(markBtn);
+
+   if(!p.open){
+    const editAccess=node('button','','pr-v2-btn pr-v2-outline');editAccess.type='button';
+    editAccess.innerHTML='<i data-lucide="key-round"></i><span>'+(p.start?'Edit akses':'Jadual akses')+'</span>';
+    editAccess.onclick=()=>{$('prReleaseYear').value=y;showModal('prReleaseDialog');prReleaseRefresh(p.id);};
+    leftActs.append(editAccess);
+   }
+   if(!p.locked){
+    const editPhase=node('button','','pr-v2-btn pr-v2-outline');editPhase.type='button';
+    editPhase.innerHTML='<i data-lucide="pencil"></i><span>Edit fasa</span>';
+    editPhase.onclick=()=>{$('prPhaseYear').value=y;showModal('prPhaseDialog');prPhaseYearLoad(p.id);};
+    leftActs.append(editPhase);
+   }
+
+   if(!p.open&&p.start){
+    const cancelAcc=node('button','','pr-v2-btn pr-v2-danger');cancelAcc.type='button';
+    cancelAcc.innerHTML='<i data-lucide="x"></i><span>Batal akses</span>';
+    cancelAcc.onclick=()=>{if(!confirm('Batalkan jadual akses untuk '+p.nama+'?'))return;cancelAcc.disabled=true;tkisUiRun().withFailureHandler(e=>{if(current()){cancelAcc.disabled=false;$('prReleaseMsg').textContent=err(e);}}).withSuccessHandler(()=>{if(current())refresh();}).prReleaseSave(t,{tahun:y,fasa:p.id,start:''});};
+    rightActs.append(cancelAcc);
+   }
+   if(!p.locked){
+    const delPhase=node('button','','pr-v2-btn pr-v2-danger');delPhase.type='button';
+    delPhase.innerHTML='<i data-lucide="trash-2"></i><span>Padam</span>';
+    delPhase.onclick=()=>{if(!confirm('Padam fasa '+p.nama+'?'))return;delPhase.disabled=true;tkisUiRun().withFailureHandler(e=>{if(current()){delPhase.disabled=false;$('prPhaseMsg').textContent=err(e);}}).withSuccessHandler(()=>{if(current())refresh();}).prRemoveEmptyPhase(t,y,p.id);};
+    rightActs.append(delPhase);
+   }
+   foot.append(leftActs,rightActs);
+   card.append(foot);
+   list.append(card);
+  });
+  if(window.lucide&&typeof window.lucide.createIcons==='function'){try{window.lucide.createIcons();}catch(e){}}
+ }
  if(cached){render(cached);}else{
-  const skeleton=node('div','Memuatkan kad fasa…');skeleton.className='pr-phase-skeleton';skeleton.setAttribute('role','status');list.parentElement.hidden=false;list.replaceChildren(skeleton);
+  const skeleton=node('div','Memuatkan kad fasa…','pr-phase-skeleton');skeleton.setAttribute('role','status');list.parentElement.hidden=false;list.replaceChildren(skeleton);
  }
  let pending=prPhaseCardRequests.get(cacheKey);
  if(!pending){pending=new Promise((resolve,reject)=>tkisUiRun().withSuccessHandler(resolve).withFailureHandler(reject).prActivePhaseCards(t)).finally(()=>prPhaseCardRequests.delete(cacheKey));prPhaseCardRequests.set(cacheKey,pending);}
@@ -7957,7 +8043,7 @@ html[data-theme="dark"] .tj-status-khas { background:#875921; color:#fff1d0; }
    const phase=button('Tetapan fasa & guru',showPhaseEditor);
    const release=button('Tetapan akses keputusan',showReleaseEditor);
    release.disabled=false;
-   panel.append(phase,release);const overview=element('div');overview.className='pr-phase-overviews';panel.append(overview);for(const access of [false,true])prShowPhaseCards(access,overview);return;
+   panel.append(phase,release);const overview=element('div');overview.className='pr-phase-overviews';panel.append(overview);prShowPhaseCards(false,overview);return;
   }
   
   if(activeTab===2){
@@ -9270,6 +9356,52 @@ dialog.dsi-v2 button.dsi-done-btn{background:#0f766e!important;color:#fff!import
 dialog.dsi-v2 button.dsi-done-btn:hover{filter:brightness(1.08)}
 dialog.dsi-v2 button.dsi-done-btn:disabled{opacity:.55;cursor:not-allowed}
 html[data-theme="dark"] dialog.dsi-v2 button.dsi-done-btn{background:#059669!important}
+
+/* === EXECUTIVE PHASE & ACCESS CARDS (PRESTASI GURU) === */
+.pr-phase-cards.pr-v2-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))!important;gap:14px!important}
+.pr-v2-card{background:var(--ui-card,#fff);border:1px solid var(--ui-line,#e2e8f0);border-left:4px solid #0f766e;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 16px rgba(15,23,42,.05);transition:box-shadow .18s,transform .18s}
+.pr-v2-card:hover{box-shadow:0 10px 26px rgba(15,23,42,.09)}
+.pr-v2-card.is-open{border-left-color:#16a34a}
+.pr-v2-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pr-v2-title-wrap{min-width:0}
+.pr-v2-title{margin:0;font-size:15.5px;font-weight:800;color:var(--ui-text,#0f172a);letter-spacing:-.01em;line-height:1.3}
+.pr-v2-period{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:12.5px;font-weight:600;color:var(--ui-muted,#64748b)}
+.pr-v2-period svg{width:14px;height:14px;flex:none}
+.pr-v2-status{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:#fef3c7;color:#92400e;flex:none}
+.pr-v2-status[data-status="Selesai"],.pr-v2-status[data-status="Diterbitkan"]{background:#dcfce7;color:#166534}
+.pr-v2-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pr-v2-meta-btn,.pr-v2-access{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:10px;font-size:12.5px;font-weight:600;border:1px solid var(--ui-line,#e2e8f0);background:var(--ui-soft,#f8fafc);color:var(--ui-text,#334155);margin:0;text-align:left}
+.pr-v2-meta-btn{cursor:pointer;justify-content:space-between;transition:border-color .15s,background .15s}
+.pr-v2-meta-btn:hover{border-color:#0f766e;background:#f0fdfa}
+.pr-v2-meta-btn svg,.pr-v2-access svg{width:15px;height:15px;flex:none}
+.pr-v2-meta-btn .pr-v2-chev{margin-left:auto;transition:transform .18s}
+.pr-v2-meta-btn.expanded .pr-v2-chev{transform:rotate(180deg)}
+.pr-v2-access.is-open{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.pr-v2-access.is-sched{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.pr-v2-drawer{padding:11px 12px;border-radius:12px;border:1px dashed var(--ui-line,#cbd5e1);background:var(--ui-soft,#f8fafc);display:grid;gap:10px}
+.pr-v2-drawer[hidden]{display:none!important}
+.pr-v2-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pr-v2-chip{display:inline-flex;padding:4px 9px;border-radius:999px;background:var(--ui-card,#fff);border:1px solid var(--ui-line,#e2e8f0);font-size:12px;font-weight:600;color:var(--ui-text,#1e293b)}
+.pr-v2-mgr{display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--ui-line,#e2e8f0)}
+.pr-v2-mgr-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.pr-v2-mgr-row select{margin:0;padding:7px 10px;border-radius:9px;font-size:12.5px}
+.pr-v2-mgr-row button{margin:0;padding:7px 12px;font-size:12.5px;border-radius:9px}
+.pr-v2-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--ui-line,#e2e8f0);margin-top:auto}
+.pr-v2-act-group{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.pr-v2-btn{display:inline-flex!important;align-items:center;gap:6px;padding:7px 13px!important;border-radius:10px!important;font-size:12.5px!important;font-weight:700!important;cursor:pointer;margin:0!important;transition:all .15s}
+.pr-v2-btn svg{width:15px;height:15px;flex:none}
+.pr-v2-primary{background:#0f172a!important;color:#fff!important;border:0!important}
+.pr-v2-primary:hover{filter:brightness(1.12)}
+.pr-v2-outline{background:var(--ui-card,#fff)!important;color:var(--ui-text,#1e293b)!important;border:1px solid var(--ui-line,#cbd5e1)!important}
+.pr-v2-outline:hover{border-color:#0f172a!important;background:var(--ui-soft,#f8fafc)!important}
+.pr-v2-danger{background:#fff1f2!important;color:#be123c!important;border:1px solid #fecdd3!important}
+.pr-v2-danger:hover{background:#ffe4e6!important}
+html[data-theme="dark"] .pr-v2-card{background:rgba(15,23,42,.72);border-color:rgba(148,163,184,.24)}
+html[data-theme="dark"] .pr-v2-primary{background:#1d4ed8!important}
+html[data-theme="dark"] .pr-v2-access.is-open{background:rgba(22,163,74,.16);border-color:rgba(74,222,128,.3);color:#86efac}
+html[data-theme="dark"] .pr-v2-access.is-sched{background:rgba(59,130,246,.16);border-color:rgba(147,197,253,.3);color:#93c5fd}
+html[data-theme="dark"] .pr-v2-danger{background:rgba(244,63,94,.16)!important;color:#fda4af!important;border-color:rgba(253,164,175,.3)!important}
+@media(max-width:600px){.pr-v2-meta{grid-template-columns:1fr}}
 </style>
 <script id="tkis-exec-modal-js">
 (function(){
