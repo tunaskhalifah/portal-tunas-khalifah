@@ -9135,7 +9135,8 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
 
  function jumpTo(item){
   closeDrop();
-  if(typeof goHome==='function')goHome();
+  const homeNav=document.querySelector('#tkisSidebar [data-nav="home"]');
+  if(homeNav)homeNav.click();
   if(item.type==='mod'){
    document.getElementById(item.id)?.click();
   }else if(item.type==='guru'){
@@ -9275,8 +9276,10 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
   },220);
  });
 
+ wrap.addEventListener('click',e=>e.stopPropagation());
  document.addEventListener('click',e=>{
-  if(!wrap.contains(e.target))closeDrop();
+  const path=e.composedPath?e.composedPath():[];
+  if(!path.includes(wrap)&&!wrap.contains(e.target))closeDrop();
  });
 
  document.addEventListener('keydown',e=>{
