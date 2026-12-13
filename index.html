@@ -8999,71 +8999,93 @@ html[data-theme="dark"] .tkis-hub-tabs button.is-active{background:#254056;color
 })();
 </script>
 <style>
-#tkisCmdTrigger{display:inline-flex!important;align-items:center!important;gap:8px!important;height:36px!important;min-height:36px!important;padding:0 12px!important;margin:0!important;border-radius:10px!important;border:1px solid var(--ui-line,#cbdbe8)!important;background:var(--ui-soft,#f1f6fb)!important;color:var(--ui-muted,#4a6075)!important;font-size:.82rem!important;font-weight:600!important;box-shadow:none!important;cursor:pointer;transition:background .15s,border-color .15s}
-#tkisCmdTrigger:hover{background:var(--ui-card,#fff)!important;border-color:#93c5fd!important;color:var(--ui-head,#0f2b46)!important}
-#tkisCmdTrigger[hidden]{display:none!important}
-#tkisCmdTrigger kbd{font-family:inherit;font-size:.7rem;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--ui-card,#fff);border:1px solid var(--ui-line,#cbdbe8);color:var(--ui-muted,#64748b)}
-@media(max-width:640px){#tkisCmdTrigger span,#tkisCmdTrigger kbd{display:none!important}#tkisCmdTrigger{width:36px!important;padding:0!important;justify-content:center!important}}
+.tkis-cmd-wrap{position:relative;display:inline-flex;align-items:center}
+.tkis-cmd-wrap[hidden]{display:none!important}
+.tkis-cmd-bar{display:inline-flex;align-items:center;gap:8px;height:36px;width:clamp(195px,22vw,280px);padding:0 10px;border-radius:10px;border:1px solid var(--ui-line,#cbdbe8);background:var(--ui-soft,#f1f6fb);color:var(--ui-text,#142e47);transition:width .22s cubic-bezier(.16,1,.3,1),background .18s,border-color .18s,box-shadow .18s}
+.tkis-cmd-bar:hover{background:var(--ui-card,#fff);border-color:#93c5fd}
+.tkis-cmd-wrap.is-open .tkis-cmd-bar,.tkis-cmd-bar:focus-within{width:clamp(250px,28vw,360px);background:var(--ui-card,#fff);border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.14)}
+.tkis-cmd-bar svg{width:15px;height:15px;flex:none;color:var(--ui-muted,#52687e);transition:color .15s}
+.tkis-cmd-bar:focus-within svg{color:#2563eb}
+.tkis-cmd-bar input{flex:1;min-width:0;border:0!important;outline:none!important;background:transparent!important;color:var(--ui-text,#142e47)!important;font-size:.82rem!important;font-weight:500!important;padding:0!important;margin:0!important;height:100%!important;box-shadow:none!important}
+.tkis-cmd-bar input::placeholder{color:var(--ui-muted,#64748b)}
+.tkis-cmd-kbd{font-family:inherit;font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--ui-card,#fff);border:1px solid var(--ui-line,#cbdbe8);color:var(--ui-muted,#64748b);flex:none;pointer-events:none;transition:opacity .15s}
+.tkis-cmd-wrap.is-open .tkis-cmd-kbd,.tkis-cmd-wrap.has-val .tkis-cmd-kbd{display:none}
+.tkis-cmd-clear{display:none!important;align-items:center!important;justify-content:center!important;width:20px!important;min-width:20px!important;height:20px!important;min-height:20px!important;padding:0!important;margin:0!important;border-radius:999px!important;border:0!important;background:var(--ui-line,#dbe5ef)!important;color:var(--ui-muted,#475569)!important;font-size:13px!important;line-height:1!important;cursor:pointer;box-shadow:none!important}
+.tkis-cmd-wrap.has-val .tkis-cmd-clear{display:inline-flex!important}
+.tkis-cmd-mob-btn{display:none!important;align-items:center!important;justify-content:center!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;margin:0!important;border-radius:10px!important;border:1px solid var(--ui-line,#cbdbe8)!important;background:var(--ui-soft,#f1f6fb)!important;color:var(--ui-muted,#4a6075)!important;box-shadow:none!important;cursor:pointer}
 
-.tkis-cmd-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(15,35,58,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:min(11vh,84px) 14px 24px;box-sizing:border-box}
-.tkis-cmd-backdrop[hidden]{display:none!important}
-.tkis-cmd-box{width:min(640px,100%);max-height:min(76vh,580px);display:flex;flex-direction:column;background:var(--ui-card,#fff);color:var(--ui-text,#142e47);border:1px solid var(--ui-line,#d3e2ef);border-radius:18px;box-shadow:0 24px 60px rgba(9,30,56,.26);overflow:hidden}
-.tkis-cmd-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--ui-line,#dce8f2)}
-.tkis-cmd-head svg{width:19px;height:19px;flex:none;color:var(--ui-brand,#1370c9)}
-.tkis-cmd-head input{flex:1;min-width:0;border:0!important;outline:none!important;background:transparent!important;color:var(--ui-text,#142e47)!important;font-size:.98rem!important;padding:6px 2px!important;margin:0!important;box-shadow:none!important}
-.tkis-cmd-close{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;margin:0!important;border-radius:8px!important;border:1px solid var(--ui-line,#d3e2ef)!important;background:var(--ui-soft,#f2f7fb)!important;color:var(--ui-muted,#52687e)!important;box-shadow:none!important}
-.tkis-cmd-scope{padding:7px 15px;font-size:.74rem;color:var(--ui-muted,#5f7488);background:var(--ui-soft,#f6faff);border-bottom:1px solid var(--ui-line,#e4edf5)}
-.tkis-cmd-body{overflow-y:auto;padding:8px 10px 12px;display:flex;flex-direction:column;gap:8px}
-.tkis-cmd-group-title{font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--ui-muted,#64788c);padding:6px 8px 3px}
-.tkis-cmd-item{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;text-align:left!important;padding:9px 11px!important;margin:0!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:var(--ui-text,#142e47)!important;box-shadow:none!important;min-height:0!important;font-weight:500!important}
+.tkis-cmd-drop{position:absolute;top:calc(100% + 8px);right:0;z-index:9990;width:min(460px,calc(100vw - 24px));max-height:min(72vh,520px);display:flex;flex-direction:column;background:var(--ui-card,#fff);color:var(--ui-text,#142e47);border:1px solid var(--ui-line,#d3e2ef);border-radius:16px;box-shadow:0 18px 46px rgba(9,30,56,.16),0 2px 8px rgba(9,30,56,.06);overflow:hidden;opacity:0;transform:translateY(-6px) scale(.985);transform-origin:top right;pointer-events:none;visibility:hidden;transition:opacity .17s cubic-bezier(.16,1,.3,1),transform .17s cubic-bezier(.16,1,.3,1),visibility .17s}
+.tkis-cmd-wrap.is-open .tkis-cmd-drop{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;visibility:visible}
+.tkis-cmd-scope{padding:7px 14px;font-size:.73rem;color:var(--ui-muted,#5f7488);background:var(--ui-soft,#f6faff);border-bottom:1px solid var(--ui-line,#e4edf5);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tkis-cmd-body{overflow-y:auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px}
+.tkis-cmd-group-title{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--ui-muted,#64788c);padding:6px 8px 2px}
+.tkis-cmd-item{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;text-align:left!important;padding:8px 10px!important;margin:0!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:var(--ui-text,#142e47)!important;box-shadow:none!important;min-height:0!important;font-weight:500!important;cursor:pointer;transition:background .12s,border-color .12s}
 .tkis-cmd-item:hover,.tkis-cmd-item.is-sel{background:var(--ui-soft,#ebf4ff)!important;border-color:#c6dff7!important}
 .tkis-cmd-item-main{min-width:0;display:flex;flex-direction:column;gap:2px}
-.tkis-cmd-item-main strong{font-size:.89rem;color:var(--ui-head,#0f2b46);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tkis-cmd-item-main small{font-size:.76rem;color:var(--ui-muted,#5c7185);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tkis-cmd-badge{flex:none;font-size:.69rem;font-weight:700;padding:3px 8px;border-radius:999px;background:#e0f2fe;color:#0369a1}
+.tkis-cmd-item-main strong{font-size:.86rem;color:var(--ui-head,#0f2b46);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkis-cmd-item-main small{font-size:.74rem;color:var(--ui-muted,#5c7185);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkis-cmd-badge{flex:none;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:999px;background:#e0f2fe;color:#0369a1}
 .tkis-cmd-badge.b-guru{background:#e0e7ff;color:#4338ca}
 .tkis-cmd-badge.b-dis{background:#fee2e2;color:#b91c1c}
 .tkis-cmd-badge.b-kes{background:#fce7f3;color:#be185d}
 .tkis-cmd-badge.b-mod{background:#dcfce7;color:#15803d}
-.tkis-cmd-empty{padding:24px 12px;text-align:center;font-size:.86rem;color:var(--ui-muted,#63778b)}
-.tkis-cmd-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid var(--ui-line,#e4edf5);font-size:.72rem;color:var(--ui-muted,#64788c)}
-html[data-theme="dark"] .tkis-cmd-box{background:#152534;border-color:#2e485f}
-html[data-theme="dark"] .tkis-cmd-scope{background:#101e2b;border-color:#263d52}
+.tkis-cmd-empty{padding:20px 12px;text-align:center;font-size:.84rem;color:var(--ui-muted,#63778b)}
+.tkis-cmd-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;border-top:1px solid var(--ui-line,#e4edf5);font-size:.71rem;color:var(--ui-muted,#64788c);background:var(--ui-soft,#fafcff)}
+.tkis-cmd-skel{display:grid;gap:8px;padding:6px 4px}
+.tkis-cmd-skel span{display:block;height:40px;border-radius:10px;background:linear-gradient(90deg,var(--ui-soft,#f1f5f9) 25%,var(--ui-line,#e2e8f0) 50%,var(--ui-soft,#f1f5f9) 75%);background-size:200% 100%;animation:tkisCmdShim 1.1s infinite linear}
+@keyframes tkisCmdShim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.tkis-cmd-preview{display:grid;gap:10px;padding:8px 6px 4px;animation:tkisCmdSlide .16s ease-out}
+@keyframes tkisCmdSlide{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.tkis-cmd-prev-card{padding:12px 14px;border-radius:12px;background:var(--ui-soft,#f6faff);border:1px solid var(--ui-line,#dce8f2);display:grid;gap:6px}
+.tkis-cmd-prev-card h4{margin:0;font-size:.96rem;color:var(--ui-head,#0f2b46)}
+.tkis-cmd-prev-card p{margin:0;font-size:.8rem;color:var(--ui-muted,#52687e);line-height:1.45}
+.tkis-cmd-prev-acts{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tkis-cmd-prev-acts button{margin:0!important;border-radius:9px!important;font-size:.8rem!important;padding:7px 12px!important;min-height:0!important}
+@media(max-width:640px){
+ .tkis-cmd-mob-btn{display:inline-flex!important}
+ .tkis-cmd-bar{display:none}
+ .tkis-cmd-wrap.is-open .tkis-cmd-bar{display:inline-flex;position:fixed;top:60px;left:12px;right:12px;width:auto!important;height:42px;z-index:9991;box-shadow:0 10px 28px rgba(9,30,56,.16)}
+ .tkis-cmd-drop{position:fixed;top:110px;left:12px;right:12px;width:auto;max-height:66vh}
+}
+html[data-theme="dark"] .tkis-cmd-bar{background:#152534;border-color:#2e485f}
+html[data-theme="dark"] .tkis-cmd-drop{background:#152534;border-color:#2e485f}
+html[data-theme="dark"] .tkis-cmd-scope,html[data-theme="dark"] .tkis-cmd-foot,html[data-theme="dark"] .tkis-cmd-prev-card{background:#101e2b;border-color:#263d52}
 html[data-theme="dark"] .tkis-cmd-item:hover,html[data-theme="dark"] .tkis-cmd-item.is-sel{background:#1f384e!important;border-color:#3a5e7d!important}
-html[data-theme="dark"] .tkis-cmd-item-main strong{color:#f0f7ff}
+html[data-theme="dark"] .tkis-cmd-item-main strong,html[data-theme="dark"] .tkis-cmd-prev-card h4{color:#f0f7ff}
 html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7dd3fc}
 </style>
 <script>
 (function(){
  const actions=document.querySelector('.tkis-header-actions');
- if(!actions||document.getElementById('tkisCmdTrigger'))return;
+ if(!actions||document.getElementById('tkisCmdWrap'))return;
 
- // 1. Butang Carian Pantas pada bar atas
- const trigger=document.createElement('button');
- trigger.type='button';
- trigger.id='tkisCmdTrigger';
- trigger.title='Carian Pantas Global (Ctrl + K)';
- trigger.setAttribute('aria-label','Carian Pantas Global');
- trigger.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Cari…</span><kbd>Ctrl K</kbd>';
- actions.insertBefore(trigger,actions.firstChild);
-
- // 2. Modal Carian Pantas (Spotlight)
- const bd=document.createElement('div');
- bd.id='tkisCmdBackdrop';
- bd.className='tkis-cmd-backdrop';
- bd.hidden=true;
- bd.setAttribute('role','dialog');
- bd.setAttribute('aria-modal','true');
- bd.setAttribute('aria-label','Carian Pantas Global');
- bd.innerHTML='<div class="tkis-cmd-box"><div class="tkis-cmd-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="tkisCmdInput" placeholder="Cari murid, guru, nombor kes atau modul…" autocomplete="off" spellcheck="false"><button type="button" id="tkisCmdClose" class="tkis-cmd-close" title="Tutup (Esc)" aria-label="Tutup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="tkisCmdScope" class="tkis-cmd-scope">Taip sekurang-kurangnya 2 huruf untuk mencari mengikut bidang peranan anda.</div><div id="tkisCmdBody" class="tkis-cmd-body"></div><div class="tkis-cmd-foot"><span>↑↓ Pilih · Enter Buka · Esc Tutup</span><span>Carian Pantas TKIS</span></div></div>';
- document.body.appendChild(bd);
+ const wrap=document.createElement('div');
+ wrap.id='tkisCmdWrap';
+ wrap.className='tkis-cmd-wrap';
+ wrap.innerHTML=
+  '<button type="button" id="tkisCmdMobBtn" class="tkis-cmd-mob-btn" title="Cari (Ctrl + K)" aria-label="Cari">'+
+   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'+
+  '</button>'+
+  '<div class="tkis-cmd-bar">'+
+   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'+
+   '<input type="search" id="tkisCmdInput" placeholder="Cari murid, guru, modul…" autocomplete="off" spellcheck="false" aria-label="Carian Pantas Global">'+
+   '<button type="button" id="tkisCmdClear" class="tkis-cmd-clear" aria-label="Kosongkan">×</button>'+
+   '<kbd class="tkis-cmd-kbd">Ctrl K</kbd>'+
+  '</div>'+
+  '<div id="tkisCmdDrop" class="tkis-cmd-drop" role="region" aria-label="Hasil Carian">'+
+   '<div id="tkisCmdScope" class="tkis-cmd-scope">Taip sekurang-kurangnya 2 huruf untuk mencari…</div>'+
+   '<div id="tkisCmdBody" class="tkis-cmd-body"></div>'+
+   '<div class="tkis-cmd-foot"><span>↑↓ Pilih · Enter Pratonton · Esc Tutup</span><span>Carian Pantas TKIS</span></div>'+
+  '</div>';
+ actions.insertBefore(wrap,actions.firstChild);
 
  const input=document.getElementById('tkisCmdInput');
+ const clearBtn=document.getElementById('tkisCmdClear');
+ const mobBtn=document.getElementById('tkisCmdMobBtn');
  const body=document.getElementById('tkisCmdBody');
  const scopeEl=document.getElementById('tkisCmdScope');
- const closeBtn=document.getElementById('tkisCmdClose');
 
- let timer=0,reqSeq=0,selIdx=-1,flatItems=[];
+ let timer=0,reqSeq=0,selIdx=-1,flatItems=[],lastRes={scope:'',guru:[],murid:[],disiplin:[],kesihatan:[]},lastQ='';
 
  function isStaffAllowed(){
   if(typeof token==='undefined'||!token)return false;
@@ -9073,11 +9095,13 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
   if(roleTxt==='pelajar')return false;
   return true;
  }
- function syncTrigger(){trigger.hidden=!isStaffAllowed();}
+ function syncTrigger(){wrap.hidden=!isStaffAllowed();}
 
  function getVisibleModules(q){
   const list=[
    {id:'goJejak',nama:'Jejak Guru',sub:'Jadual semasa, keluar masuk & guru ganti'},
+   {id:'goJadualPDP',nama:'Jadual PdP',sub:'Jadual pengajaran, ganti dan pertukaran'},
+   {id:'goHomework',nama:'Kerja Rumah',sub:'Tugasan kelas, kad harian WhatsApp & tunggakan'},
    {id:'goAkademik',nama:'Akademik',sub:'Markah, SOA, PBA & laporan akademik'},
    {id:'goPBD',nama:'PBD',sub:'Tahap penguasaan, elemen & ulasan PBD'},
    {id:'goKoku',nama:'Kokurikulum',sub:'Aktiviti, PAJSK & SEGAK'},
@@ -9096,21 +9120,22 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
   });
  }
 
- function openCmd(){
+ function openDrop(){
   if(!isStaffAllowed())return;
-  bd.hidden=false;
-  input.value='';
-  selIdx=-1;
-  renderResults({scope:'',guru:[],murid:[],disiplin:[],kesihatan:[]},'');
-  setTimeout(()=>input.focus(),20);
+  const already=wrap.classList.contains('is-open');
+  wrap.classList.add('is-open');
+  if(!already){
+   renderResults(lastRes,input.value.trim());
+  }
  }
- function closeCmd(){
-  bd.hidden=true;
+ function closeDrop(){
+  wrap.classList.remove('is-open');
   reqSeq++;
  }
 
  function jumpTo(item){
-  closeCmd();
+  closeDrop();
+  if(typeof goHome==='function')goHome();
   if(item.type==='mod'){
    document.getElementById(item.id)?.click();
   }else if(item.type==='guru'){
@@ -9118,7 +9143,7 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
    setTimeout(()=>{
     const s=document.getElementById('jejakSearch');
     if(s){s.value=item.nama;s.dispatchEvent(new Event('input',{bubbles:true}));s.focus();}
-   },260);
+   },240);
   }else if(item.type==='murid'){
    const adCard=document.getElementById('adminCard');
    if(adCard&&!adCard.hidden){
@@ -9128,14 +9153,14 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
      setTimeout(()=>{
       const s=document.getElementById('adSearch');
       if(s){s.value=item.nama;s.dispatchEvent(new Event('input',{bubbles:true}));}
-     },350);
-    },180);
+     },320);
+    },160);
    }else{
     document.getElementById('goAkademik')?.click();
     setTimeout(()=>{
      const s=document.getElementById('akSearch');
      if(s){s.value=item.nama;s.dispatchEvent(new Event('input',{bubbles:true}));}
-    },260);
+    },240);
    }
   }else if(item.type==='disiplin'){
    document.getElementById('goDisiplin')?.click();
@@ -9146,6 +9171,27 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
   }else if(item.type==='kesihatan'){
    document.getElementById('kmGo')?.click();
   }
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+
+ function showPreview(item){
+  if(item.type==='mod'){jumpTo(item);return;}
+  body.replaceChildren();
+  const box=document.createElement('div');box.className='tkis-cmd-preview';
+  const card=document.createElement('div');card.className='tkis-cmd-prev-card';
+  card.innerHTML='<div><span class="tkis-cmd-badge '+item.badgeCls+'"></span></div><h4></h4><p></p>';
+  card.querySelector('.tkis-cmd-badge').textContent=item.badgeText;
+  card.querySelector('h4').textContent=item.nama;
+  card.querySelector('p').textContent=item.sub||'Tiada maklumat tambahan.';
+  const acts=document.createElement('div');acts.className='tkis-cmd-prev-acts';
+  const bBack=document.createElement('button');bBack.type='button';bBack.className='secondary';bBack.textContent='← Kembali';
+  bBack.onclick=()=>renderResults(lastRes,lastQ);
+  const bOpen=document.createElement('button');bOpen.type='button';bOpen.className='dsi-primary';bOpen.textContent='Buka dalam modul →';
+  bOpen.onclick=()=>jumpTo(item);
+  acts.append(bBack,bOpen);
+  box.append(card,acts);
+  body.appendChild(box);
+  bOpen.focus();
  }
 
  function updateSelection(){
@@ -9154,11 +9200,17 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
   if(selIdx>=0&&btns[selIdx])btns[selIdx].scrollIntoView({block:'nearest'});
  }
 
+ function showSkeleton(){
+  body.innerHTML='<div class="tkis-cmd-skel"><span></span><span></span><span></span></div>';
+ }
+
  function renderResults(data,q){
+  lastRes=data||{scope:'',guru:[],murid:[],disiplin:[],kesihatan:[]};
+  lastQ=q||'';
   body.replaceChildren();
   flatItems=[];
   selIdx=-1;
-  if(data.scope)scopeEl.textContent='Skop anda: '+data.scope;
+  if(lastRes.scope)scopeEl.textContent='Skop anda: '+lastRes.scope;
   else scopeEl.textContent='Taip nama murid, guru, nombor kes, atau nama modul…';
 
   function addGroup(title,badgeText,badgeCls,items,type){
@@ -9166,22 +9218,22 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
    const h=document.createElement('div');h.className='tkis-cmd-group-title';h.textContent=title;
    body.appendChild(h);
    items.forEach(it=>{
-    const itemObj={type,id:it.id,nama:it.nama||it.tajuk||''};
+    const itemObj={type,id:it.id,nama:it.nama||it.tajuk||it.id,sub:it.sub||'',badgeText,badgeCls};
     flatItems.push(itemObj);
     const b=document.createElement('button');
     b.type='button';b.className='tkis-cmd-item';
     b.innerHTML='<div class="tkis-cmd-item-main"><strong></strong><small></small></div><span class="tkis-cmd-badge '+badgeCls+'">'+badgeText+'</span>';
-    b.querySelector('strong').textContent=it.nama||it.tajuk||it.id;
-    b.querySelector('small').textContent=it.sub||'';
-    b.addEventListener('click',()=>jumpTo(itemObj));
+    b.querySelector('strong').textContent=itemObj.nama;
+    b.querySelector('small').textContent=itemObj.sub;
+    b.addEventListener('click',()=>showPreview(itemObj));
     body.appendChild(b);
    });
   }
 
-  addGroup('Murid','Murid','',data.murid,'murid');
-  addGroup('Guru','Guru','b-guru',data.guru,'guru');
-  addGroup('Kes Disiplin','Disiplin','b-dis',data.disiplin,'disiplin');
-  addGroup('Kes Kesihatan','Kesihatan','b-kes',data.kesihatan,'kesihatan');
+  addGroup('Murid','Murid','',lastRes.murid,'murid');
+  addGroup('Guru','Guru','b-guru',lastRes.guru,'guru');
+  addGroup('Kes Disiplin','Disiplin','b-dis',lastRes.disiplin,'disiplin');
+  addGroup('Kes Kesihatan','Kesihatan','b-kes',lastRes.kesihatan,'kesihatan');
   addGroup(q?'Pintasan Modul':'Modul Tersedia','Modul','b-mod',getVisibleModules(q),'mod');
 
   if(!flatItems.length){
@@ -9191,8 +9243,22 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
   }
  }
 
+ input.addEventListener('focus',openDrop);
+ mobBtn.addEventListener('click',()=>{
+  if(wrap.classList.contains('is-open')){closeDrop();}
+  else{openDrop();setTimeout(()=>input.focus(),30);}
+ });
+ clearBtn.addEventListener('click',()=>{
+  input.value='';
+  wrap.classList.remove('has-val');
+  renderResults({scope:'',guru:[],murid:[],disiplin:[],kesihatan:[]},'');
+  input.focus();
+ });
+
  input.addEventListener('input',()=>{
   const q=input.value.trim();
+  wrap.classList.toggle('has-val',q.length>0);
+  if(!wrap.classList.contains('is-open'))wrap.classList.add('is-open');
   clearTimeout(timer);
   if(q.length<2){
    renderResults({scope:'',guru:[],murid:[],disiplin:[],kesihatan:[]},q);
@@ -9200,34 +9266,39 @@ html[data-theme="dark"] .tkis-cmd-badge{background:rgba(56,189,248,.18);color:#7
   }
   const seq=++reqSeq;
   scopeEl.textContent='Mencari "'+q+'"…';
+  showSkeleton();
   timer=setTimeout(()=>{
    tkisUiRun()
-    .withSuccessHandler(res=>{if(seq!==reqSeq||bd.hidden)return;renderResults(res||{},q);})
-    .withFailureHandler(()=>{if(seq!==reqSeq||bd.hidden)return;renderResults({scope:'',guru:[],murid:[],disiplin:[],kesihatan:[]},q);})
+    .withSuccessHandler(res=>{if(seq!==reqSeq||!wrap.classList.contains('is-open'))return;renderResults(res||{},q);})
+    .withFailureHandler(()=>{if(seq!==reqSeq||!wrap.classList.contains('is-open'))return;renderResults({scope:'',guru:[],murid:[],disiplin:[],kesihatan:[]},q);})
     .tkisGlobalSearch(token,q);
   },220);
  });
 
- trigger.addEventListener('click',openCmd);
- closeBtn.addEventListener('click',closeCmd);
- bd.addEventListener('click',e=>{if(e.target===bd)closeCmd();});
+ document.addEventListener('click',e=>{
+  if(!wrap.contains(e.target))closeDrop();
+ });
+
  document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
-   if(isStaffAllowed()){e.preventDefault();if(bd.hidden)openCmd();else closeCmd();}
-  }else if(!bd.hidden){
-   if(e.key==='Escape'){e.preventDefault();closeCmd();}
+   if(isStaffAllowed()){
+    e.preventDefault();
+    if(wrap.classList.contains('is-open')){closeDrop();input.blur();}
+    else{openDrop();input.focus();input.select();}
+   }
+  }else if(wrap.classList.contains('is-open')){
+   if(e.key==='Escape'){e.preventDefault();closeDrop();input.blur();}
    else if(e.key==='ArrowDown'){e.preventDefault();if(flatItems.length){selIdx=(selIdx+1)%flatItems.length;updateSelection();}}
    else if(e.key==='ArrowUp'){e.preventDefault();if(flatItems.length){selIdx=(selIdx-1+flatItems.length)%flatItems.length;updateSelection();}}
-   else if(e.key==='Enter'&&selIdx>=0&&flatItems[selIdx]){e.preventDefault();jumpTo(flatItems[selIdx]);}
+   else if(e.key==='Enter'&&document.activeElement===input&&selIdx>=0&&flatItems[selIdx]){e.preventDefault();showPreview(flatItems[selIdx]);}
   }
  });
 
- // Segerakkan keterlihatan butang apabila log masuk / log keluar
  const homeEl=document.getElementById('home');
  const rolesEl=document.getElementById('roles');
  if(homeEl)new MutationObserver(syncTrigger).observe(homeEl,{attributes:true,attributeFilter:['hidden']});
  if(rolesEl)new MutationObserver(syncTrigger).observe(rolesEl,{childList:true,characterData:true,subtree:true});
- document.getElementById('logout')?.addEventListener('click',()=>{closeCmd();setTimeout(syncTrigger,50);});
+ document.getElementById('logout')?.addEventListener('click',()=>{closeDrop();input.value='';wrap.classList.remove('has-val');setTimeout(syncTrigger,50);});
  syncTrigger();
 })();
 </script>
