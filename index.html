@@ -1521,7 +1521,7 @@ function qbeRefreshDirectory(){
 (function(){function closeMembers(){if(qbeBusy)return;qbeSerial++;qbeContext=null;closeModal('qbeMembersDialog')} $('qbeMembersClose').onclick=closeMembers;$('qbeMembersDialog').addEventListener('cancel',e=>{if(qbeBusy)e.preventDefault();else{qbeSerial++;qbeContext=null}});const original=$('qbeOpen').onclick;$('qbeOpen').onclick=()=>{$('qbeDirectory').replaceChildren();$('qbeDirectoryMsg').textContent='';$('qbeNewGroup').hidden=!qbCanAdmin;original();qbeSkeletonCards($('qbeDirectory'))};$('qbeNewGroup').onclick=()=>{if(!qbCanAdmin||qbeBusy)return;$('qbeMode').value='kumpulan';$('qbeMode').dispatchEvent(new Event('change'))};$('qbeGroup').addEventListener('change',()=>{$('qbeDirectory').querySelectorAll('.qbe-card').forEach(x=>x.classList.remove('is-selected'))});$('qbeClass').addEventListener('change',()=>{if(!$('qbeClass').value)return;qbeSkeletonCards($('qbeChoices'),2)});for(const id of ['qbeEditSave','qbeBulkSave','qbeRemoveSelected','qbeSave']){const b=$(id);if(!b)continue;new MutationObserver(()=>b.classList.toggle('qbe-pending',b.disabled&&qbeBusy)).observe(b,{attributes:true,attributeFilter:['disabled']})}})();
 
 let qbhSerial=0,qbhBusy=false,qbhRows={};
-function qbhLoad(){const y=$('qbhYear').value,g=$('qbhGroup').value,date=$('qbhDate').value;if(!y||!g||!date){$('qbhMsg').textContent='Pilih tahun dan kelas atau kumpulan.';return}const t=token,n=++qbhSerial;$('qbhMsg').textContent='';$('qbhTable').replaceChildren();qbhRows={};tkisUiRun().withSuccessHandler(r=>{if(t!==token||n!==qbhSerial)return;const table=document.createElement('table');table.className='ak-table';const h=document.createElement('thead'),tr=document.createElement('tr');['Murid / rank','Surah','Ayat mula','Ayat akhir','Tahap potongan','Keputusan','Kemajuan surah','Tindakan'].forEach(x=>{const th=document.createElement('th');th.textContent=x;tr.appendChild(th)});h.appendChild(tr);table.appendChild(h);const body=document.createElement('tbody');r.murid.forEach(m=>{const row=document.createElement('tr'),name=document.createElement('td');name.textContent=m.nama+' · '+m.rank;row.appendChild(name);const sc=document.createElement('td'),sel=document.createElement('select');option(sel,'','Pilih surah');r.surah.forEach(s=>option(sel,s.id,s.no+'. '+s.nama+' ('+s.jumlah+' ayat)'));sc.appendChild(sel);row.appendChild(sc);function numCell(){const c=document.createElement('td'),x=document.createElement('input');x.type='number';x.min='1';x.placeholder='Ayat';c.appendChild(x);row.appendChild(c);return x}const from=numCell(),to=numCell(),stage=document.createElement('td');row.appendChild(stage);const dc=document.createElement('td'),result=document.createElement('select');option(result,'','Pilih');option(result,'Lancar','Lancar');option(result,'Ulang','Ulang semula');dc.appendChild(result);row.appendChild(dc);const prog=document.createElement('td');row.appendChild(prog);const ac=document.createElement('td'),save=document.createElement('button'),confirm=document.createElement('button');save.type='button';save.textContent='Simpan';confirm.type='button';save.dataset.quranIcon='save';confirm.dataset.quranIcon='badge-check';confirm.textContent='Sahkan surah selesai';ac.appendChild(save);ac.appendChild(confirm);row.appendChild(ac);function refresh(){const p=m.progress[sel.value],s=r.surah.find(x=>x.id===sel.value),key=from.value+'-'+to.value,isDone=!!p&&(p.disahkan||p.kurang.length===0),seg=p&&p.segments[key];stage.replaceChildren();if(s&&(isDone||seg==='Selesai')){const badge=document.createElement('span');badge.textContent='Selesai hafazan';badge.style.cssText='display:inline-block;background:#dcfce7;color:#15803d;border:1px solid #86efac;padding:3px 10px;border-radius:999px;font-weight:600;font-size:0.85em;white-space:nowrap';stage.appendChild(badge)}else{stage.textContent=seg||'Bacaan'}save.disabled=!!(s&&isDone);if(!s){prog.textContent='Pilih surah';confirm.hidden=true;return}from.max=to.max=s.jumlah;prog.textContent=p?p.selesai+'/'+s.jumlah+' ayat lulus tasmik'+(p.disahkan?' · Disahkan selesai':p.kurang.length?' · Belum lengkap':' · Sedia disahkan'):'0/'+s.jumlah+' ayat lulus tasmik';confirm.hidden=!p||p.kurang.length>0||p.disahkan}qbhRows[m.id]={update:fresh=>{m.progress=fresh.progress;m.rank=fresh.rank;name.textContent=m.nama+' · '+m.rank;refresh()},inputs:[sel,from,to,result],save:save,confirm:confirm};sel.onchange=refresh;from.oninput=refresh;to.oninput=refresh;refresh();save.onclick=()=>qbhSave(m,sel,from,to,result,stage,save);confirm.onclick=()=>qbhConfirm(m,sel,confirm);body.appendChild(row)});table.appendChild(body);$('qbhTable').replaceChildren(table);$('qbhMsg').textContent=r.murid.length?'Setiap potongan melalui Bacaan → Tasmik Hafazan → Selesai. Tarikh direkod automatik.':'Tiada murid aktif.'}).withFailureHandler(e=>{if(t===token&&n===qbhSerial)$('qbhMsg').textContent=err(e)}).qbHafMatrix(t,y,g,date)}
+function qbhLoad(){const y=$('qbhYear').value,g=$('qbhGroup').value,date=$('qbhDate').value;if(!y||!g||!date){$('qbhMsg').textContent='Pilih tahun dan kelas atau kumpulan.';return}const t=token,n=++qbhSerial;$('qbhMsg').textContent='';$('qbhTable').replaceChildren();qbhRows={};tkisUiRun().withSuccessHandler(r=>{if(t!==token||n!==qbhSerial)return;const table=document.createElement('table');table.className='ak-table';const h=document.createElement('thead'),tr=document.createElement('tr');['Murid / rank','Surah','Ayat mula','Ayat akhir','Tahap potongan','Keputusan','Kemajuan surah','Tindakan'].forEach(x=>{const th=document.createElement('th');th.textContent=x;tr.appendChild(th)});h.appendChild(tr);table.appendChild(h);const body=document.createElement('tbody');r.murid.forEach(m=>{const row=document.createElement('tr'),name=document.createElement('td');if(window.tkisRenderRankCell)window.tkisRenderRankCell(name,m.nama,m.rank);else name.textContent=m.nama+' · '+m.rank;row.appendChild(name);const sc=document.createElement('td'),sel=document.createElement('select');option(sel,'','Pilih surah');r.surah.forEach(s=>option(sel,s.id,s.no+'. '+s.nama+' ('+s.jumlah+' ayat)'));sc.appendChild(sel);row.appendChild(sc);function numCell(){const c=document.createElement('td'),x=document.createElement('input');x.type='number';x.min='1';x.placeholder='Ayat';c.appendChild(x);row.appendChild(c);return x}const from=numCell(),to=numCell(),stage=document.createElement('td');row.appendChild(stage);const dc=document.createElement('td'),result=document.createElement('select');option(result,'','Pilih');option(result,'Lancar','Lancar');option(result,'Ulang','Ulang semula');dc.appendChild(result);row.appendChild(dc);const prog=document.createElement('td');row.appendChild(prog);const ac=document.createElement('td'),save=document.createElement('button'),confirm=document.createElement('button');save.type='button';save.textContent='Simpan';confirm.type='button';save.dataset.quranIcon='save';confirm.dataset.quranIcon='badge-check';confirm.textContent='Sahkan surah selesai';ac.appendChild(save);ac.appendChild(confirm);row.appendChild(ac);function refresh(){const p=m.progress[sel.value],s=r.surah.find(x=>x.id===sel.value),key=from.value+'-'+to.value,isDone=!!p&&(p.disahkan||p.kurang.length===0),seg=p&&p.segments[key];stage.replaceChildren();if(s&&(isDone||seg==='Selesai')){const badge=document.createElement('span');badge.textContent='Selesai hafazan';badge.style.cssText='display:inline-block;background:#dcfce7;color:#15803d;border:1px solid #86efac;padding:3px 10px;border-radius:999px;font-weight:600;font-size:0.85em;white-space:nowrap';stage.appendChild(badge)}else{stage.textContent=seg||'Bacaan'}save.disabled=!!(s&&isDone);if(!s){prog.textContent='Pilih surah';confirm.hidden=true;return}from.max=to.max=s.jumlah;prog.textContent=p?p.selesai+'/'+s.jumlah+' ayat lulus tasmik'+(p.disahkan?' · Disahkan selesai':p.kurang.length?' · Belum lengkap':' · Sedia disahkan'):'0/'+s.jumlah+' ayat lulus tasmik';confirm.hidden=!p||p.kurang.length>0||p.disahkan}qbhRows[m.id]={update:fresh=>{m.progress=fresh.progress;m.rank=fresh.rank;if(window.tkisRenderRankCell)window.tkisRenderRankCell(name,m.nama,m.rank);else name.textContent=m.nama+' · '+m.rank;refresh()},inputs:[sel,from,to,result],save:save,confirm:confirm};sel.onchange=refresh;from.oninput=refresh;to.oninput=refresh;refresh();save.onclick=()=>qbhSave(m,sel,from,to,result,stage,save);confirm.onclick=()=>qbhConfirm(m,sel,confirm);body.appendChild(row)});table.appendChild(body);$('qbhTable').replaceChildren(table);$('qbhMsg').textContent=r.murid.length?'Setiap potongan melalui Bacaan → Tasmik Hafazan → Selesai. Tarikh direkod automatik.':'Tiada murid aktif.'}).withFailureHandler(e=>{if(t===token&&n===qbhSerial)$('qbhMsg').textContent=err(e)}).qbHafMatrix(t,y,g,date)}
 $('qbhOpen').onclick=()=>{const t=token,n=++qbhSerial;qbhBusy=false;qbClear('qbhYear','Pilih tahun');qbClear('qbhGroup','Pilih tahun dahulu');$('qbhDate').value='';$('qbhTable').replaceChildren();$('qbhMsg').textContent='';showModal('qbhDialog');tkisUiRun().withSuccessHandler(r=>{if(token!==t||n!==qbhSerial)return;r.tahun.forEach(y=>option($('qbhYear'),String(y),String(y)));$('qbhMsg').textContent='';const field=$('qbhYear');field.value=String(r.tahunAktif);if(field.value)field.dispatchEvent(new Event('change'))}).withFailureHandler(e=>{if(token===t&&n===qbhSerial)$('qbhMsg').textContent=err(e)}).akPilihan(t)};
 $('qbhYear').onchange=()=>{const t=token,n=++qbhSerial,y=$('qbhYear').value;qbClear('qbhGroup','Pilih kumpulan');$('qbhDate').value='';$('qbhTable').replaceChildren();if(!y)return;$('qbhMsg').textContent='';tkisUiRun().withSuccessHandler(r=>{if(token!==t||n!==qbhSerial)return;r.kumpulan.forEach(g=>option($('qbhGroup'),g.id,g.nama));$('qbhDate').value=r.tarikh;$('qbhDate').disabled=true;$('qbhMsg').textContent=r.kumpulan.length?'Pilih kelas atau kumpulan Hafazan.':'Tiada kelas atau kumpulan Hafazan yang tersedia.'}).withFailureHandler(e=>{if(token===t&&n===qbhSerial)$('qbhMsg').textContent=err(e)}).qbHafOptions(t,y)};
 $('qbhGroup').onchange=()=>{qbhSerial++;$('qbhTable').replaceChildren();if($('qbhGroup').value&&$('qbhDate').value)qbhLoad()};$('qbhDate').onchange=qbhLoad;$('qbhClose').onclick=()=>{if(!qbhBusy){qbhSerial++;closeModal('qbhDialog')}};$('qbhDialog').addEventListener('cancel',e=>{if(qbhBusy)e.preventDefault();else qbhSerial++});
@@ -6612,7 +6612,7 @@ html[data-theme="dark"] .pp-quran-card{--pp-reading-bg:#234b3f;--pp-accent:#aef2
     tkisUiRun().withSuccessHandler(data=>{
       if(!current())return;
       const rank=node('div',undefined,'pp-haf-rank');
-      rank.innerHTML=icon('hafazan');
+      rank.append(window.tkisHafazanLogoNode?window.tkisHafazanLogoNode(data.pangkat,52,icon('hafazan')):Object.assign(document.createElement('span'),{innerHTML:icon('hafazan')}));
       const label=node('div');
       label.append(node('p','Pangkat hafazan','pp-meta'),node('strong',data.pangkat||'Belum ada pangkat'));
       rank.append(label);
@@ -9957,4 +9957,269 @@ html[data-theme="dark"] .hwm-sub-pill{background:rgba(148,163,184,.2);color:#e2e
   $('hwmSearch').oninput=hwmRender;
 })();
 </script>
+
+<style id="tkis-avatar-rank-css">
+.tkis-rank-logo-wrap{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.tkis-rank-logo{display:block;object-fit:contain;border-radius:10px}
+.tkis-rank-cell{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.tkis-avatar-img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+#tkisProfileToggle.has-avatar{padding:0!important;overflow:hidden;border:2px solid var(--ui-brand,#0f766e)!important}
+.tkis-profile-avatar.has-avatar{padding:0!important;overflow:hidden}
+#tkisAvatarDialog .av-box{display:grid;gap:14px;justify-items:center;padding:6px 0}
+#tkisAvatarDialog .av-preview{width:136px;height:136px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#238cff,#04ac92);color:#fff;border:3px solid var(--ui-line,#d8e5f3);box-shadow:0 10px 24px rgba(15,35,58,.14)}
+#tkisAvatarDialog .av-preview svg{width:54px;height:54px}
+#tkisAvatarDialog .av-preview img{width:100%;height:100%;object-fit:cover;display:block}
+#tkisAvatarDialog .av-hint{margin:0;font-size:12.5px;color:var(--ui-muted,#64748b);text-align:center}
+#tkisAvatarDialog .av-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+#tkisAvatarDialog .av-acts button{margin:0;border-radius:10px}
+</style>
+
+<dialog id="tkisAvatarDialog" class="modal dsi-v2" style="width:min(440px,calc(100vw - 28px))">
+  <div class="modal-head dsi-head">
+    <div class="dsi-head-left">
+      <span class="dsi-shield tkis-m-blue" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span>
+      <div class="dsi-head-meta">
+        <h2>Gambar Profil</h2>
+        <div class="dsi-badges"><span class="dsi-pill dsi-pill-id">Auto-mampat 256×256 · Muat pantas</span></div>
+      </div>
+    </div>
+    <button type="button" id="tkisAvatarClose" class="modal-close" aria-label="Tutup">×</button>
+  </div>
+  <div class="modal-body dsi-pane">
+    <div class="av-box">
+      <div id="tkisAvatarPreview" class="av-preview"></div>
+      <input type="file" id="tkisAvatarFile" accept="image/png,image/jpeg,image/webp" hidden>
+      <p class="av-hint">Pilih gambar JPG, PNG atau WebP. Sistem akan potong segi empat &amp; mampatkan secara automatik supaya pantas dimuat.</p>
+      <div class="av-acts">
+        <button type="button" id="tkisAvatarPick" class="secondary">Pilih gambar</button>
+        <button type="button" id="tkisAvatarSave" class="dsi-primary" disabled>Simpan gambar</button>
+        <button type="button" id="tkisAvatarRemove" class="secondary" hidden>Buang gambar</button>
+      </div>
+    </div>
+    <p id="tkisAvatarMsg" class="dsi-msg" role="status"></p>
+  </div>
+</dialog>
+
+<script id="tkis-avatar-rank-js">
+(function(){
+  // 1. Pemetaan Logo Pangkat Hafazan Al-Quran (assets/pangkat/<slug>.png)
+  const RANK_MAP = {
+    'kadet (1)': 'kadet-1', 'kad01': 'kadet-1', 'kadet 1': 'kadet-1',
+    'kadet (2)': 'kadet-2', 'kad02': 'kadet-2', 'kadet 2': 'kadet-2',
+    'kadet (3)': 'kadet-3', 'kad03': 'kadet-3', 'kadet 3': 'kadet-3',
+    'leftenan (1)': 'leftenan-1', 'left01': 'leftenan-1', 'leftenan 1': 'leftenan-1',
+    'leftenan (2)': 'leftenan-2', 'left02': 'leftenan-2', 'leftenan 2': 'leftenan-2',
+    'leftenan': 'leftenan', 'left03': 'leftenan', 'leftenan (3)': 'leftenan', 'leftenan 3': 'leftenan',
+    'kapten': 'kapten',
+    'khalifah': 'khalifah'
+  };
+  function rankSlug(name){
+    const k = String(name||'').trim().toLowerCase().replace(/\s+/g,' ');
+    if(RANK_MAP[k]) return RANK_MAP[k];
+    const clean = k.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return clean || '';
+  }
+  window.tkisHafazanLogoNode = function(rankName, size, fallbackHtml){
+    const wrap = document.createElement('span');
+    wrap.className = 'tkis-rank-logo-wrap';
+    const slug = rankSlug(rankName);
+    if(!slug){ if(fallbackHtml) wrap.innerHTML = fallbackHtml; return wrap; }
+    const img = document.createElement('img');
+    img.className = 'tkis-rank-logo';
+    img.src = 'assets/pangkat/' + slug + '.png';
+    img.alt = String(rankName||'');
+    img.width = size || 36;
+    img.height = size || 36;
+    img.loading = 'lazy';
+    img.onerror = function(){
+      img.remove();
+      if(fallbackHtml) wrap.innerHTML = fallbackHtml;
+    };
+    wrap.appendChild(img);
+    return wrap;
+  };
+  window.tkisRenderRankCell = function(td, studentName, rankName){
+    td.replaceChildren();
+    const row = document.createElement('span');
+    row.className = 'tkis-rank-cell';
+    if(rankName) row.appendChild(window.tkisHafazanLogoNode(rankName, 26, ''));
+    const txt = document.createElement('span');
+    txt.textContent = studentName + (rankName ? ' · ' + rankName : '');
+    row.appendChild(txt);
+    td.appendChild(row);
+  };
+
+  // 2. Pengurusan Gambar Profil Pengguna (Semua Pengguna: Guru, Admin & Murid)
+  const DEFAULT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
+  const toggleBtn = document.getElementById('tkisProfileToggle');
+  const menu = document.getElementById('tkisProfileMenu');
+  const dlg = document.getElementById('tkisAvatarDialog');
+  const preview = document.getElementById('tkisAvatarPreview');
+  const fileIn = document.getElementById('tkisAvatarFile');
+  const pickBtn = document.getElementById('tkisAvatarPick');
+  const saveBtn = document.getElementById('tkisAvatarSave');
+  const remBtn = document.getElementById('tkisAvatarRemove');
+  const closeBtn = document.getElementById('tkisAvatarClose');
+  const msgEl = document.getElementById('tkisAvatarMsg');
+  if(!toggleBtn || !menu || !dlg) return;
+
+  let currentUrl = '', pendingUpload = null, avBusy = false, loadedToken = '';
+
+  function paintAvatar(url){
+    currentUrl = url || '';
+    if(currentUrl){
+      toggleBtn.classList.add('has-avatar');
+      toggleBtn.innerHTML = '<img class="tkis-avatar-img" src="' + currentUrl.replace(/"/g,'&quot;') + '" alt="Profil">';
+      document.querySelectorAll('.tkis-profile-avatar').forEach(el=>{
+        el.classList.add('has-avatar');
+        el.innerHTML = '<img class="tkis-avatar-img" src="' + currentUrl.replace(/"/g,'&quot;') + '" alt="Profil">';
+      });
+    } else {
+      toggleBtn.classList.remove('has-avatar');
+      toggleBtn.innerHTML = DEFAULT_SVG;
+      document.querySelectorAll('.tkis-profile-avatar').forEach(el=>{
+        el.classList.remove('has-avatar');
+        el.innerHTML = DEFAULT_SVG;
+      });
+    }
+  }
+
+  function paintPreview(src){
+    if(src) preview.innerHTML = '<img src="' + src.replace(/"/g,'&quot;') + '" alt="Pratonton">';
+    else preview.innerHTML = DEFAULT_SVG;
+  }
+
+  // Tambah butang "Tukar gambar profil" dalam menu profil untuk semua pengguna
+  if(!document.getElementById('tkisOpenAvatarBtn')){
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'tkisOpenAvatarBtn';
+    btn.className = 'tkis-profile-item';
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Tukar gambar profil';
+    const info = menu.querySelector('.tkis-profile-info');
+    if(info) info.insertAdjacentElement('afterend', btn);
+    else menu.prepend(btn);
+    btn.onclick = function(){
+      menu.hidden = true;
+      toggleBtn.setAttribute('aria-expanded','false');
+      pendingUpload = null;
+      saveBtn.disabled = true;
+      remBtn.hidden = !currentUrl;
+      msgEl.textContent = '';
+      paintPreview(currentUrl);
+      if(typeof showModal === 'function') showModal('tkisAvatarDialog');
+      else dlg.showModal();
+    };
+  }
+
+  function compressImage(file){
+    return new Promise((resolve, reject)=>{
+      const reader = new FileReader();
+      reader.onerror = ()=>reject(new Error('Gagal membaca fail gambar.'));
+      reader.onload = ()=>{
+        const img = new Image();
+        img.onerror = ()=>reject(new Error('Format gambar tidak disokong.'));
+        img.onload = ()=>{
+          const size = 256;
+          const c = document.createElement('canvas');
+          c.width = size; c.height = size;
+          const ctx = c.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          let dataUrl = c.toDataURL('image/webp', 0.84);
+          let mime = 'image/webp';
+          if(!dataUrl.startsWith('data:image/webp')){
+            dataUrl = c.toDataURL('image/jpeg', 0.85);
+            mime = 'image/jpeg';
+          }
+          const b64 = dataUrl.split(',')[1] || '';
+          resolve({ mime, data: b64, dataUrl, kb: Math.round((b64.length * 3 / 4) / 1024) });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  pickBtn.onclick = ()=>{ if(!avBusy) fileIn.click(); };
+  closeBtn.onclick = ()=>{ if(!avBusy){ if(typeof closeModal === 'function') closeModal('tkisAvatarDialog'); else dlg.close(); } };
+
+  fileIn.onchange = async ()=>{
+    const f = fileIn.files && fileIn.files[0];
+    fileIn.value = '';
+    if(!f) return;
+    if(!/^image\/(jpeg|png|webp)$/.test(f.type)){
+      msgEl.textContent = 'Sila pilih fail gambar JPG, PNG atau WebP.';
+      return;
+    }
+    msgEl.textContent = 'Memampatkan gambar…';
+    try{
+      const res = await compressImage(f);
+      pendingUpload = res;
+      paintPreview(res.dataUrl);
+      saveBtn.disabled = false;
+      msgEl.textContent = 'Sedia dimuat naik (' + res.kb + ' KB · 256×256 px).';
+    } catch(e){
+      msgEl.textContent = e.message || 'Gagal memproses gambar.';
+    }
+  };
+
+  saveBtn.onclick = ()=>{
+    if(avBusy || !pendingUpload || typeof token === 'undefined' || !token) return;
+    avBusy = true; saveBtn.disabled = true; pickBtn.disabled = true; remBtn.disabled = true;
+    msgEl.textContent = 'Memuat naik gambar profil…';
+    tkisUiRun().withSuccessHandler(r=>{
+      avBusy = false; pickBtn.disabled = false; remBtn.disabled = false;
+      paintAvatar(r && r.url ? r.url : '');
+      pendingUpload = null;
+      remBtn.hidden = !currentUrl;
+      msgEl.textContent = 'Gambar profil berjaya dikemas kini!';
+      setTimeout(()=>{ if(typeof closeModal === 'function') closeModal('tkisAvatarDialog'); else dlg.close(); }, 600);
+    }).withFailureHandler(e=>{
+      avBusy = false; saveBtn.disabled = false; pickBtn.disabled = false; remBtn.disabled = false;
+      msgEl.textContent = typeof err === 'function' ? err(e) : String(e && e.message || e);
+    }).tkisAvatarSave(token, { mime: pendingUpload.mime, data: pendingUpload.data });
+  };
+
+  remBtn.onclick = ()=>{
+    if(avBusy || typeof token === 'undefined' || !token) return;
+    if(!confirm('Buang gambar profil anda?')) return;
+    avBusy = true; saveBtn.disabled = true; pickBtn.disabled = true; remBtn.disabled = true;
+    msgEl.textContent = 'Memadam gambar profil…';
+    tkisUiRun().withSuccessHandler(()=>{
+      avBusy = false; pickBtn.disabled = false; remBtn.disabled = false;
+      paintAvatar('');
+      paintPreview('');
+      remBtn.hidden = true;
+      msgEl.textContent = 'Gambar profil telah dibuang.';
+    }).withFailureHandler(e=>{
+      avBusy = false; pickBtn.disabled = false; remBtn.disabled = false;
+      msgEl.textContent = typeof err === 'function' ? err(e) : String(e && e.message || e);
+    }).tkisAvatarDelete(token);
+  };
+
+  function syncAvatar(){
+    const home = document.getElementById('home');
+    if(typeof token === 'undefined' || !token || !home || home.hidden){
+      if(loadedToken){ loadedToken = ''; paintAvatar(''); }
+      return;
+    }
+    if(loadedToken === token) return;
+    loadedToken = token;
+    const t = token;
+    tkisUiRun().withSuccessHandler(r=>{
+      if(t !== token) return;
+      paintAvatar(r && r.url ? r.url : '');
+    }).withFailureHandler(()=>{}).tkisAvatarGet(t);
+  }
+
+  const homeEl = document.getElementById('home');
+  if(homeEl) new MutationObserver(syncAvatar).observe(homeEl, { attributes: true, attributeFilter: ['hidden'] });
+  document.getElementById('logout')?.addEventListener('click', ()=>{ loadedToken = ''; paintAvatar(''); });
+  syncAvatar();
+})();
+</script>
+
 </body></html>
