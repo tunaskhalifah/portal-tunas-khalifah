@@ -9783,7 +9783,7 @@ html[data-theme="dark"] .hwm-sub-pill{background:rgba(148,163,184,.2);color:#e2e
         }
         if(x.bolehPadam){
           const bDel=document.createElement('button');bDel.type='button';bDel.className='secondary';bDel.textContent='Padam';
-          bDel.onclick=()=>{if(!confirm('Padam tugasan "'+x.tajuk+'"?'))return;bDel.disabled=true;tkisUiRun().withSuccessHandler(()=>hwmLoadDashboard()).withFailureHandler(e=>{bDel.disabled=false;$('hwmMsg').textContent=err(e);}).hwTugasanPadam(token,x.id);};
+          bDel.onclick=()=>{if(!confirm('Padam tugasan "'+x.tajuk+'" bersama semua rekod semakan, tunggakan dan eskalasi berkaitan?'))return;bDel.disabled=true;tkisUiRun().withSuccessHandler(()=>hwmLoadDashboard()).withFailureHandler(e=>{bDel.disabled=false;$('hwmMsg').textContent=err(e);}).hwTugasanPadam(token,x.id);};
           card.querySelector('.hwm-card-right').appendChild(bDel);
         }
         grid.appendChild(card);
@@ -9867,6 +9867,9 @@ html[data-theme="dark"] .hwm-sub-pill{background:rgba(148,163,184,.2);color:#e2e
           bEsc.onclick=()=>{if(!confirm('Hantar tunggakan '+x.namaMurid+' ke Modul Disiplin?'))return;bEsc.disabled=true;tkisUiRun().withSuccessHandler(()=>{$('hwmMsg').textContent='Rekod dieskalasi ke Modul Disiplin.';hwmLoadDashboard();}).withFailureHandler(e=>{bEsc.disabled=false;$('hwmMsg').textContent=err(e);}).hwEscalate(token,x.id);};
           td.appendChild(bEsc);
         }
+        const bRm=document.createElement('button');bRm.type='button';bRm.className='secondary';bRm.style.color='#b91c1c';bRm.textContent='Padam';
+        bRm.onclick=()=>{if(!confirm('Padam rekod tunggakan '+x.namaMurid+' ('+x.namaSubjek+') daripada Tracker & Kekerapan?'))return;bRm.disabled=true;tkisUiRun().withSuccessHandler(()=>{$('hwmMsg').textContent='Rekod tunggakan telah dipadam.';hwmLoadDashboard();}).withFailureHandler(e=>{bRm.disabled=false;$('hwmMsg').textContent=err(e);}).hwTunggakanPadam(token,{source:x.source,id:x.id});};
+        td.appendChild(bRm);
         tr.appendChild(td);tbody.appendChild(tr);
       });
       box.appendChild(table);
@@ -10527,4 +10530,309 @@ html[data-theme="dark"] .mk-link-text small,html[data-theme="dark"] .mk-link-arr
 html[data-theme="dark"] .mk-read-btn{color:#8be2be!important;border-color:#2c4a43!important}
 html[data-theme="dark"] .mk-read-btn:hover{background:#1c332d!important}
 </style>
+<style id="tkisJadualSyncCss">
+#tkisJadualSyncBtn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:11px;border:1px solid #0b4a2e;background:#0b4a2e;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;margin-left:auto;transition:opacity .15s ease}
+#tkisJadualSyncBtn:hover{opacity:.9}
+#tkisJadualSyncBtn[hidden]{display:none!important}
+#tkisJadualSyncDlg{width:min(660px,calc(100vw - 24px));max-height:90vh;overflow:auto;border:1px solid var(--ui-line);border-radius:18px;padding:0;background:var(--ui-card);color:var(--ui-text);box-shadow:0 20px 50px rgba(15,23,42,.22)}
+#tkisJadualSyncDlg::backdrop{background:rgba(15,23,42,.45)}
+.jsync-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--ui-line);position:sticky;top:0;background:var(--ui-card);z-index:2}
+.jsync-head h3{margin:0;font-size:16px;color:var(--ui-head)}
+.jsync-body{padding:18px 20px;display:grid;gap:14px}
+.jsync-body label{display:grid;gap:6px;font-size:12.5px;font-weight:600;color:var(--ui-head)}
+.jsync-body input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--ui-line);border-radius:10px;background:var(--ui-field,var(--ui-card));color:var(--ui-text);font:inherit;font-size:13px}
+.jsync-note{margin:0;font-size:12px;line-height:1.6;color:var(--ui-muted)}
+.jsync-meta{padding:10px 12px;border-radius:10px;background:var(--ui-soft);border:1px solid var(--ui-line);font-size:12px;color:var(--ui-muted)}
+.jsync-msg{margin:0;font-size:12.5px;font-weight:600;min-height:18px}
+.jsync-msg.is-ok{color:#0b7a4b}
+.jsync-msg.is-err{color:#c0392b}
+.jsync-preview{display:grid;gap:12px;padding:14px;border-radius:14px;background:var(--ui-soft);border:1px solid var(--ui-line)}
+.jsync-preview[hidden]{display:none!important}
+.jsync-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.jsync-kpi{padding:10px 12px;border-radius:10px;background:var(--ui-card);border:1px solid var(--ui-line)}
+.jsync-kpi small{display:block;font-size:11px;color:var(--ui-muted);margin-bottom:3px}
+.jsync-kpi strong{font-size:15px;color:var(--ui-head)}
+.jsync-kpi .jsync-delta{font-size:11px;font-weight:700;margin-left:5px}
+.jsync-kpi .jsync-delta.is-up{color:#0b7a4b}
+.jsync-kpi .jsync-delta.is-down{color:#c0392b}
+.jsync-days{display:flex;flex-wrap:wrap;gap:6px}
+.jsync-day-pill{padding:4px 9px;border-radius:999px;background:var(--ui-card);border:1px solid var(--ui-line);font-size:11.5px;font-weight:600;color:var(--ui-head)}
+.jsync-box{padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.55}
+.jsync-box strong{display:block;margin-bottom:4px}
+.jsync-box ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.jsync-box.is-err{background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.35);color:#b02a1e}
+.jsync-box.is-warn{background:rgba(217,119,6,.11);border:1px solid rgba(217,119,6,.35);color:#9a5204}
+.jsync-box.is-ok{background:rgba(11,122,75,.1);border:1px solid rgba(11,122,75,.32);color:#0b6b42}
+html[data-theme="dark"] .jsync-box.is-err{color:#fca5a5}
+html[data-theme="dark"] .jsync-box.is-warn{color:#fcd34d}
+html[data-theme="dark"] .jsync-box.is-ok{color:#6ee7b7}
+.jsync-tbl-wrap{overflow:auto;border:1px solid var(--ui-line);border-radius:10px;background:var(--ui-card)}
+.jsync-tbl{width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap}
+.jsync-tbl th,.jsync-tbl td{padding:6px 8px;border-bottom:1px solid var(--ui-line);text-align:left}
+.jsync-tbl th{background:var(--ui-soft);color:var(--ui-muted);font-weight:700}
+.jsync-tbl tr:last-child td{border-bottom:none}
+.jsync-foot{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--ui-line);position:sticky;bottom:0;background:var(--ui-card);z-index:2}
+.jsync-preview-btn{background:#1d4ed8!important;color:#fff!important;border:1px solid #1d4ed8!important;padding:9px 15px!important;border-radius:10px!important;font-weight:700!important;cursor:pointer}
+.jsync-preview-btn:disabled{opacity:.6;cursor:wait}
+.jsync-primary{background:#0b4a2e!important;color:#fff!important;border:1px solid #0b4a2e!important;padding:9px 16px!important;border-radius:10px!important;font-weight:700!important;cursor:pointer}
+.jsync-primary:disabled{opacity:.55;cursor:not-allowed}
+.jsync-primary[hidden]{display:none!important}
+</style>
+<script id="tkisJadualSyncScript">
+(function(){
+  const pdpMod = document.getElementById('moduleJadualPDP');
+  const home = document.getElementById('home');
+  if (!pdpMod || !home) return;
+  const head = pdpMod.querySelector('.tkis-pdp-head');
+  if (!head) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'tkisJadualSyncBtn';
+  btn.hidden = true;
+  btn.textContent = '🔄 Sync Google Sheet';
+  head.appendChild(btn);
+
+  const dlg = document.createElement('dialog');
+  dlg.id = 'tkisJadualSyncDlg';
+  dlg.innerHTML =
+    '<div class="jsync-head"><h3>Sync Jadual Waktu (Google Sheet)</h3><button type="button" class="secondary" id="jsyncClose" style="margin:0;padding:6px 10px">Tutup</button></div>' +
+    '<div class="jsync-body">' +
+      '<p class="jsync-note">Masukkan pautan Google Sheet tab <strong>Jadual_Data</strong> anda (perkongsian <em>Anyone with the link — Viewer</em> atau <em>Publish to web — CSV</em>). Klik <strong>Semak &amp; Pratonton</strong> dahulu untuk semakan ralat sebelum data ditulis ganti.</p>' +
+      '<label>Pautan Google Sheet<input type="url" id="jsyncUrl" placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=..."></label>' +
+      '<label>Tapis Tahun (pilihan — kosongkan untuk sync semua tahun dalam sheet)<input type="text" id="jsyncYear" inputmode="numeric" maxlength="4" placeholder="Contoh: 2026"></label>' +
+      '<div class="jsync-meta" id="jsyncMeta">Belum ada rekod sync.</div>' +
+      '<div class="jsync-preview" id="jsyncPreviewBox" hidden></div>' +
+      '<p class="jsync-msg" id="jsyncMsg" role="status"></p>' +
+    '</div>' +
+    '<div class="jsync-foot">' +
+      '<button type="button" class="secondary" id="jsyncSaveOnly" style="margin:0">Simpan Pautan</button>' +
+      '<button type="button" class="jsync-preview-btn" id="jsyncPreview" style="margin:0">🔍 Semak &amp; Pratonton</button>' +
+      '<button type="button" class="jsync-primary" id="jsyncRun" style="margin:0" hidden>✅ Sahkan &amp; Sync Sekarang</button>' +
+    '</div>';
+  document.body.appendChild(dlg);
+
+  const urlIn = dlg.querySelector('#jsyncUrl');
+  const yearIn = dlg.querySelector('#jsyncYear');
+  const metaEl = dlg.querySelector('#jsyncMeta');
+  const previewBox = dlg.querySelector('#jsyncPreviewBox');
+  const msgEl = dlg.querySelector('#jsyncMsg');
+  const saveBtn = dlg.querySelector('#jsyncSaveOnly');
+  const previewBtn = dlg.querySelector('#jsyncPreview');
+  const runBtn = dlg.querySelector('#jsyncRun');
+  const closeBtn = dlg.querySelector('#jsyncClose');
+
+  let lastPreviewKey = '';
+  let lastPreviewData = null;
+
+  function getTok(){ return typeof token === 'string' ? token : (typeof sessionToken === 'function' ? sessionToken() : ''); }
+  function escHtml(v){
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmtSync(iso){
+    if (!iso) return '';
+    try { return new Intl.DateTimeFormat('ms-MY', { timeZone: 'Asia/Kuala_Lumpur', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso)); }
+    catch { return iso; }
+  }
+  function setMsg(text, cls){ msgEl.textContent = text || ''; msgEl.className = 'jsync-msg' + (cls ? ' ' + cls : ''); }
+  function resetPreview(){
+    lastPreviewKey = '';
+    lastPreviewData = null;
+    previewBox.hidden = true;
+    previewBox.innerHTML = '';
+    runBtn.hidden = true;
+    runBtn.disabled = true;
+  }
+  function setBusy(busy){
+    saveBtn.disabled = busy;
+    previewBtn.disabled = busy;
+    runBtn.disabled = busy || !(lastPreviewData && lastPreviewData.canSync);
+  }
+  function renderMeta(r){
+    if (r && r.lastSync) {
+      const yrs = Array.isArray(r.lastYears) && r.lastYears.length ? ' · Tahun: ' + r.lastYears.join(', ') : '';
+      metaEl.textContent = 'Sync terakhir: ' + fmtSync(r.lastSync) + ' (' + (r.lastCount || 0) + ' slot' + yrs + ')';
+    } else {
+      metaEl.textContent = 'Belum ada rekod sync Google Sheet.';
+    }
+  }
+  function renderPreview(r){
+    const diff = (Number(r.count) || 0) - (Number(r.existingTotal) || 0);
+    const deltaHtml = diff === 0
+      ? '<span class="jsync-delta">(tiada ubah)</span>'
+      : '<span class="jsync-delta ' + (diff > 0 ? 'is-up' : 'is-down') + '">' + (diff > 0 ? '+' : '') + diff + '</span>';
+    const dayOrder = ['ISNIN', 'SELASA', 'RABU', 'KHAMIS', 'JUMAAT', 'SABTU', 'AHAD'];
+    const byDay = r.byDay || {};
+    const dayPills = dayOrder
+      .filter(d => byDay[d])
+      .map(d => '<span class="jsync-day-pill">' + d.charAt(0) + d.slice(1).toLowerCase() + ': ' + byDay[d] + '</span>')
+      .join('');
+
+    let statusHtml = '';
+    if (Array.isArray(r.errors) && r.errors.length) {
+      statusHtml += '<div class="jsync-box is-err"><strong>⛔ Ralat Kritikal (' + (r.totalErrorCount || r.errors.length) + ') — Sync disekat sehingga dibaiki:</strong><ul>' +
+        r.errors.map(x => '<li>' + escHtml(x) + '</li>').join('') + '</ul></div>';
+    }
+    if (Array.isArray(r.warnings) && r.warnings.length) {
+      statusHtml += '<div class="jsync-box is-warn"><strong>⚠️ Amaran Semakan (' + r.warnings.length + '):</strong><ul>' +
+        r.warnings.map(x => '<li>' + escHtml(x) + '</li>').join('') + '</ul></div>';
+    }
+    if (!statusHtml) {
+      statusHtml = '<div class="jsync-box is-ok"><strong>✅ Semua semakan lulus</strong>Tiada ralat format atau kod rujukan yang mencurigakan. Sedia untuk diselaraskan ke portal.</div>';
+    }
+
+    let sampleHtml = '';
+    if (Array.isArray(r.sample) && r.sample.length) {
+      sampleHtml =
+        '<div style="font-size:11.5px;font-weight:700;color:var(--ui-head)">Contoh 5 baris pertama dari Google Sheet:</div>' +
+        '<div class="jsync-tbl-wrap"><table class="jsync-tbl"><thead><tr>' +
+        '<th>Hari</th><th>Masa</th><th>Kelas</th><th>Guru</th><th>Subjek / Aktiviti</th><th>Kuat Kuasa</th><th>Aktif</th>' +
+        '</tr></thead><tbody>' +
+        r.sample.map(row =>
+          '<tr>' +
+            '<td>' + escHtml(row.hari) + '</td>' +
+            '<td>' + escHtml((row.masa_mula || '') + (row.masa_tamat ? '–' + row.masa_tamat : '')) + '</td>' +
+            '<td>' + escHtml(row.id_kelas || '—') + '</td>' +
+            '<td>' + escHtml(row.id_guru || '—') + '</td>' +
+            '<td>' + escHtml(row.subjek || '—') + '</td>' +
+            '<td>' + escHtml(row.tarikh_kuat_kuasa || '—') + '</td>' +
+            '<td>' + escHtml(row.aktif || '—') + '</td>' +
+          '</tr>'
+        ).join('') +
+        '</tbody></table></div>';
+    }
+
+    const ignoredNote = Array.isArray(r.ignoredCols) && r.ignoredCols.length
+      ? '<p class="jsync-note">Lajur tambahan diabaikan secara automatik: <code>' + escHtml(r.ignoredCols.join(', ')) + '</code></p>'
+      : '';
+
+    previewBox.innerHTML =
+      '<div class="jsync-kpis">' +
+        '<div class="jsync-kpi"><small>Semasa di Portal</small><strong>' + (r.existingTotal || 0) + ' slot</strong></div>' +
+        '<div class="jsync-kpi"><small>Baharu dari Sheet</small><strong>' + (r.count || 0) + ' slot</strong>' + deltaHtml + '</div>' +
+        '<div class="jsync-kpi"><small>Status Slot</small><strong>' + (r.aktifCount || 0) + ' aktif</strong>' +
+          (r.inactiveCount ? ' <small style="display:inline">· ' + r.inactiveCount + ' arkib</small>' : '') + '</div>' +
+        '<div class="jsync-kpi"><small>Tahun Terlibat</small><strong>' + escHtml((r.years || []).join(', ') || '—') + '</strong></div>' +
+      '</div>' +
+      (dayPills ? '<div class="jsync-days">' + dayPills + '</div>' : '') +
+      statusHtml +
+      sampleHtml +
+      ignoredNote;
+    previewBox.hidden = false;
+  }
+
+  let checkedTok = '';
+  function checkAdmin(){
+    const t = getTok();
+    if (!t || home.hidden) { btn.hidden = true; checkedTok = ''; return; }
+    if (t === checkedTok) return;
+    checkedTok = t;
+    tkisUiRun().withSuccessHandler(r => {
+      if (getTok() !== t) return;
+      btn.hidden = !(r && r.admin);
+      if (r && r.admin) {
+        if (r.url) urlIn.value = r.url;
+        renderMeta(r);
+      }
+    }).withFailureHandler(() => { btn.hidden = true; }).jadualSyncGet(t);
+  }
+
+  urlIn.addEventListener('input', resetPreview);
+  yearIn.addEventListener('input', resetPreview);
+
+  btn.onclick = () => {
+    const t = getTok();
+    if (!t) return;
+    setMsg('', '');
+    resetPreview();
+    dlg.showModal();
+    tkisUiRun().withSuccessHandler(r => {
+      if (r && r.url && !urlIn.value) urlIn.value = r.url;
+      renderMeta(r);
+    }).withFailureHandler(() => {}).jadualSyncGet(t);
+  };
+  closeBtn.onclick = () => dlg.close();
+
+  saveBtn.onclick = () => {
+    const t = getTok();
+    if (!t) return;
+    setBusy(true);
+    setMsg('Menyimpan pautan…', '');
+    tkisUiRun().withSuccessHandler(() => {
+      setBusy(false);
+      setMsg('Pautan Google Sheet berjaya disimpan.', 'is-ok');
+    }).withFailureHandler(e => {
+      setBusy(false);
+      setMsg((e && e.message) || String(e), 'is-err');
+    }).jadualSyncSaveUrl(t, urlIn.value.trim());
+  };
+
+  previewBtn.onclick = () => {
+    const t = getTok();
+    if (!t) return;
+    const u = urlIn.value.trim();
+    const yr = yearIn.value.trim();
+    if (!u) { setMsg('Sila masukkan pautan Google Sheet terlebih dahulu.', 'is-err'); return; }
+    if (yr && !/^\d{4}$/.test(yr)) { setMsg('Tahun penapis mesti 4 digit (contoh: 2026).', 'is-err'); return; }
+    resetPreview();
+    saveBtn.disabled = true; previewBtn.disabled = true;
+    previewBtn.textContent = 'Menyemak…';
+    setMsg('Memuat turun dan menyemak Google Sheet (tiada data diubah)…', '');
+    tkisUiRun().withSuccessHandler(r => {
+      previewBtn.textContent = '🔍 Semak & Pratonton';
+      lastPreviewData = r;
+      lastPreviewKey = u + '|' + yr;
+      renderPreview(r);
+      runBtn.hidden = !r.canSync;
+      setBusy(false);
+      if (r.canSync) {
+        setMsg('Pratonton siap. Semak ringkasan di atas, kemudian klik "Sahkan & Sync Sekarang" untuk kemas kini portal.', 'is-ok');
+      } else {
+        setMsg('Terdapat ralat kritikal pada Google Sheet. Sila baiki ralat di atas sebelum menjalankan sync.', 'is-err');
+      }
+    }).withFailureHandler(e => {
+      previewBtn.textContent = '🔍 Semak & Pratonton';
+      setBusy(false);
+      setMsg((e && e.message) || String(e), 'is-err');
+    }).jadualSyncPreview(t, u, yr);
+  };
+
+  runBtn.onclick = () => {
+    const t = getTok();
+    if (!t) return;
+    const u = urlIn.value.trim();
+    const yr = yearIn.value.trim();
+    if (!lastPreviewData || !lastPreviewData.canSync || lastPreviewKey !== (u + '|' + yr)) {
+      setMsg('Sila klik "Semak & Pratonton" terlebih dahulu.', 'is-err');
+      return;
+    }
+    const warnNote = lastPreviewData.warnings && lastPreviewData.warnings.length
+      ? '\n\nNota: Terdapat ' + lastPreviewData.warnings.length + ' amaran semakan dalam pratonton. Pastikan anda sudah menyemaknya.'
+      : '';
+    if (!confirm('Sahkan sync ' + lastPreviewData.count + ' slot (Tahun: ' + (lastPreviewData.years || []).join(', ') + ') ke Portal Tunas Khalifah? Data jadual bagi tahun terlibat akan digantikan.' + warnNote)) return;
+    saveBtn.disabled = true; previewBtn.disabled = true; runBtn.disabled = true;
+    runBtn.textContent = 'Menyelaras…';
+    setMsg('Menyelaraskan jadual_data ke Supabase…', '');
+    tkisUiRun().withSuccessHandler(r => {
+      runBtn.textContent = '✅ Sahkan & Sync Sekarang';
+      resetPreview();
+      setBusy(false);
+      const yrs = Array.isArray(r?.years) ? r.years.join(', ') : '';
+      setMsg('Berjaya! ' + (r?.count || 0) + ' slot jadual diselaraskan' + (yrs ? ' (Tahun: ' + yrs + ')' : '') + '.', 'is-ok');
+      renderMeta({ lastSync: r?.syncedAt, lastCount: r?.count, lastYears: r?.years });
+      const refBtn = document.getElementById('tjScheduleRefresh');
+      if (refBtn) refBtn.click();
+    }).withFailureHandler(e => {
+      runBtn.textContent = '✅ Sahkan & Sync Sekarang';
+      setBusy(false);
+      setMsg((e && e.message) || String(e), 'is-err');
+    }).jadualSyncRun(t, u, yr);
+  };
+
+  new MutationObserver(checkAdmin).observe(home, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(checkAdmin).observe(pdpMod, { attributes: true, attributeFilter: ['hidden'] });
+  checkAdmin();
+})();
+</script>
 </body></html>
