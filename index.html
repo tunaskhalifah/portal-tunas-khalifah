@@ -1027,7 +1027,7 @@ function jgOpenBatchCover(teacher,date) {
 }
 function jgRenderCover(items){const section=$('jgCoverSection'),root=$('jgCoverList');items=Array.isArray(items)?items:[];root.replaceChildren();section.hidden=!items.length;if(!items.length){$('jgCoverCount').textContent='';return}const total=items.reduce((n,x)=>n+(Array.isArray(x.slots)?x.slots.length:0),0);$('jgCoverCount').textContent=total+' slot belum diganti';const teachers=new Map();items.forEach(x=>{const prior=teachers.get(x.id);if(prior){prior.slots.push(...x.slots);if(!prior.sebab.includes(x.sebab))prior.sebab+=' / '+x.sebab}else teachers.set(x.id,{...x,slots:[...x.slots]})});teachers.forEach(x=>{const card=document.createElement('article'),head=document.createElement('h4'),info=document.createElement('small'),list=document.createElement('ul');card.className='jg-cover-card';head.textContent=x.nama&&x.id?x.nama+' · '+x.id:x.nama||x.id||'Guru';if(!$('jgOpenReplace').hidden){const open=document.createElement('button');open.type='button';open.className='secondary';open.textContent=head.textContent;open.onclick=()=>jgOpenBatchCover(x,jgCurrentDate);head.replaceChildren(open)}info.textContent=x.sebab||'Tidak hadir';card.append(head,info);jgRingkasEntri(Array.isArray(x.slots)?x.slots:[]).forEach(s=>{const item=document.createElement('li'),label=s.kelasRingkas||s.kelas||'';item.textContent=[s.mula&&s.tamat?s.mula+'–'+s.tamat:'',s.aktiviti||'Aktiviti',label,s.khas==='SEBAHAGIAN'?'Bertindih sebahagian':''].filter(Boolean).join(' · ');list.appendChild(item)});card.appendChild(list);root.appendChild(card)})}
 function jgRenderToday(items,date){
- const list=$('jgTodayList'),section=$('jgTodaySection'),tgBtn=$('jgSendTelegramBtn');if(jgTodayTimer){clearTimeout(jgTodayTimer);jgTodayTimer=null}list.replaceChildren();items=Array.isArray(items)?items:[];const now=new Date(),allowed=items.length>0&&jgTodayAllowed(String(date||''),now);section.hidden=!allowed;$('jgTodayMsg').textContent=allowed?items.length+' rekod hari ini':'';if(tgBtn){const hasGanti=items.some(x=>x&&x.jenis!=='SWAP');const isAdmin=$('jgOpenReplace')&&!$('jgOpenReplace').hidden;tgBtn.hidden=!(allowed&&hasGanti&&isAdmin);tgBtn.dataset.date=String(date||jgCurrentDate||'');tgBtn.disabled=false;tgBtn.textContent='📤 Hantar ke Telegram Guru';if(!tgBtn.dataset.bound){tgBtn.dataset.bound='1';tgBtn.onclick=()=>{const t=sessionToken(),d=tgBtn.dataset.date||jgCurrentDate||'';if(!t||!d)return;if(!confirm('Hantar gabungan semua slot ganti untuk tarikh '+d+' ke Group Telegram Guru?'))return;tgBtn.disabled=true;tgBtn.textContent='Menghantar…';tkisUiRun().withSuccessHandler(r=>{tgBtn.disabled=false;tgBtn.textContent='✅ Dihantar ('+(r&&r.count||0)+' slot)';$('jgTodayMsg').textContent='Jadual ganti ('+(r&&r.count||0)+' slot) telah dihantar ke Telegram Guru.';setTimeout(()=>{if(tgBtn)tgBtn.textContent='📤 Hantar ke Telegram Guru';},3500);}).withFailureHandler(e=>{tgBtn.disabled=false;tgBtn.textContent='📤 Hantar ke Telegram Guru';alert(err(e));}).jejakHantarTelegramGanti(t,d);};}}if(!allowed)return;const delay=jgTodayDeadline(date)-now.getTime();jgTodayTimer=setTimeout(()=>{section.hidden=true;jgTodayTimer=null},Math.max(0,delay));
+ const list=$('jgTodayList'),section=$('jgTodaySection'),tgBtn=$('jgSendTelegramBtn');if(jgTodayTimer){clearTimeout(jgTodayTimer);jgTodayTimer=null}list.replaceChildren();items=Array.isArray(items)?items:[];const now=new Date(),allowed=items.length>0&&jgTodayAllowed(String(date||''),now);section.hidden=!allowed;$('jgTodayMsg').textContent=allowed?items.length+' rekod hari ini':'';if(tgBtn){const hasGanti=items.some(x=>x&&x.jenis!=='SWAP');const isAdmin=$('jgOpenReplace')&&!$('jgOpenReplace').hidden;tgBtn.hidden=!(allowed&&hasGanti&&isAdmin);tgBtn.dataset.date=String(date||jgCurrentDate||'');tgBtn.disabled=false;tgBtn.textContent='📤 Hantar ke Telegram Guru';if(!tgBtn.dataset.bound){tgBtn.dataset.bound='1';tgBtn.onclick=()=>{const t=token,d=tgBtn.dataset.date||jgCurrentDate||'';if(!t||!d)return;if(!confirm('Hantar gabungan semua slot ganti untuk tarikh '+d+' ke Group Telegram Guru?'))return;tgBtn.disabled=true;tgBtn.textContent='Menghantar…';tkisUiRun().withSuccessHandler(r=>{tgBtn.disabled=false;tgBtn.textContent='✅ Dihantar ('+(r&&r.count||0)+' slot)';$('jgTodayMsg').textContent='Jadual ganti ('+(r&&r.count||0)+' slot) telah dihantar ke Telegram Guru.';setTimeout(()=>{if(tgBtn)tgBtn.textContent='📤 Hantar ke Telegram Guru';},3500);}).withFailureHandler(e=>{tgBtn.disabled=false;tgBtn.textContent='📤 Hantar ke Telegram Guru';alert(err(e));}).jejakHantarTelegramGanti(t,d);};}}if(!allowed)return;const delay=jgTodayDeadline(date)-now.getTime();jgTodayTimer=setTimeout(()=>{section.hidden=true;jgTodayTimer=null},Math.max(0,delay));
  items.forEach(x=>{const card=document.createElement('article'),badge=document.createElement('span');card.className='jg-today-item '+(x.jenis==='SWAP'?'jg-v2-swap':'jg-v2-ganti');badge.className='jejak-chip'+(x.jenis==='SWAP'?' replacement':'');badge.textContent=x.jenis==='SWAP'?'Swap kelas':'Ganti kelas';card.appendChild(badge);
  const line=(text,bold)=>{const el=document.createElement(bold?'strong':'span');el.textContent=text;card.appendChild(el)};
  if(x.jenis==='SWAP'&&x.a&&x.b){const slot=y=>[(x.a.tarikh!==x.b.tarikh?kmDisplayDate(y.tarikh):''),y.mula&&y.tamat?y.mula+'–'+y.tamat:'Masa tidak lengkap',y.kelas||'—'].filter(Boolean).join(' · ');line(slot(x.a)+' ↔ '+slot(x.b),true);line('Subjek: '+(x.a.subjek||'—')+' ↔ '+(x.b.subjek||'—'));line('Guru: '+jgIdGuru(x.a.guru)+' ↔ '+jgIdGuru(x.b.guru))}
@@ -10566,6 +10566,22 @@ html[data-theme="dark"] .mk-read-btn:hover{background:#1c332d!important}
 html[data-theme="dark"] .jsync-box.is-err{color:#fca5a5}
 html[data-theme="dark"] .jsync-box.is-warn{color:#fcd34d}
 html[data-theme="dark"] .jsync-box.is-ok{color:#6ee7b7}
+.jsync-diff{display:grid;gap:8px;padding:11px 12px;border-radius:11px;background:var(--ui-card);border:1px solid var(--ui-line)}
+.jsync-diff-title{font-size:12px;font-weight:700;color:var(--ui-head)}
+.jsync-diff-pills{display:flex;flex-wrap:wrap;gap:6px}
+.jsync-dp{padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid transparent}
+.jsync-dp.is-add{background:rgba(11,122,75,.12);color:#0b6b42;border-color:rgba(11,122,75,.28)}
+.jsync-dp.is-chg{background:rgba(29,78,216,.11);color:#1d4ed8;border-color:rgba(29,78,216,.28)}
+.jsync-dp.is-rem{background:rgba(192,57,43,.11);color:#b02a1e;border-color:rgba(192,57,43,.28)}
+.jsync-dp.is-same{background:var(--ui-soft);color:var(--ui-muted);border-color:var(--ui-line)}
+html[data-theme="dark"] .jsync-dp.is-add{color:#6ee7b7}
+html[data-theme="dark"] .jsync-dp.is-chg{color:#93c5fd}
+html[data-theme="dark"] .jsync-dp.is-rem{color:#fca5a5}
+.jsync-diff details{font-size:11.5px;color:var(--ui-text)}
+.jsync-diff summary{cursor:pointer;font-weight:700;color:var(--ui-head);padding:3px 0}
+.jsync-diff-list{margin:6px 0 0;padding-left:16px;display:grid;gap:4px;max-height:170px;overflow:auto}
+.jsync-diff-list li{line-height:1.45}
+.jsync-diff-tag{font-weight:700;margin-right:4px}
 .jsync-tbl-wrap{overflow:auto;border:1px solid var(--ui-line);border-radius:10px;background:var(--ui-card)}
 .jsync-tbl{width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap}
 .jsync-tbl th,.jsync-tbl td{padding:6px 8px;border-bottom:1px solid var(--ui-line);text-align:left}
@@ -10669,6 +10685,46 @@ html[data-theme="dark"] .jsync-box.is-ok{color:#6ee7b7}
       .map(d => '<span class="jsync-day-pill">' + d.charAt(0) + d.slice(1).toLowerCase() + ': ' + byDay[d] + '</span>')
       .join('');
 
+    let diffHtml = '';
+    if (r.diff) {
+      const d = r.diff;
+      const totalChanges = (d.added || 0) + (d.changed || 0) + (d.removed || 0);
+      let detailItems = '';
+      if (Array.isArray(d.addedSample) && d.addedSample.length) {
+        detailItems += d.addedSample.map(x =>
+          '<li><span class="jsync-diff-tag" style="color:#0b7a4b">[+ Baharu]</span>' +
+          escHtml([x.id_slot, x.hari, x.masa, x.kelas, x.guru, x.subjek].filter(Boolean).join(' · ')) + '</li>'
+        ).join('');
+      }
+      if (Array.isArray(d.changedSample) && d.changedSample.length) {
+        detailItems += d.changedSample.map(x =>
+          '<li><span class="jsync-diff-tag" style="color:#1d4ed8">[✎ Diubah]</span>' +
+          escHtml([x.id_slot, x.hari, x.masa, x.kelas].filter(Boolean).join(' · ')) +
+          ' — <code>' + escHtml((x.changes || []).join('; ')) + '</code></li>'
+        ).join('');
+      }
+      if (Array.isArray(d.removedSample) && d.removedSample.length) {
+        detailItems += d.removedSample.map(x =>
+          '<li><span class="jsync-diff-tag" style="color:#c0392b">[- Dibuang]</span>' +
+          escHtml([x.id_slot, x.hari, x.masa, x.kelas, x.guru, x.subjek].filter(Boolean).join(' · ')) + '</li>'
+        ).join('');
+      }
+      diffHtml =
+        '<div class="jsync-diff">' +
+          '<div class="jsync-diff-title">Perbandingan Google Sheet vs Portal (Supabase)</div>' +
+          '<div class="jsync-diff-pills">' +
+            '<span class="jsync-dp is-add">+ ' + (d.added || 0) + ' baharu</span>' +
+            '<span class="jsync-dp is-chg">✎ ' + (d.changed || 0) + ' diubah</span>' +
+            '<span class="jsync-dp is-rem">− ' + (d.removed || 0) + ' dibuang</span>' +
+            '<span class="jsync-dp is-same">= ' + (d.unchanged || 0) + ' kekal sama</span>' +
+          '</div>' +
+          (totalChanges === 0
+            ? '<div style="font-size:11.5px;color:#0b7a4b;font-weight:600">Tiada perubahan — semua rekod Google Sheet sudah sepadan 100% dengan Supabase.</div>'
+            : (detailItems ? '<details' + (totalChanges <= 15 ? ' open' : '') + '><summary>Lihat contoh perubahan (' + totalChanges + ' slot terlibat)</summary><ul class="jsync-diff-list">' + detailItems + '</ul></details>' : '')
+          ) +
+        '</div>';
+    }
+
     let statusHtml = '';
     if (Array.isArray(r.errors) && r.errors.length) {
       statusHtml += '<div class="jsync-box is-err"><strong>⛔ Ralat Kritikal (' + (r.totalErrorCount || r.errors.length) + ') — Sync disekat sehingga dibaiki:</strong><ul>' +
@@ -10716,6 +10772,7 @@ html[data-theme="dark"] .jsync-box.is-ok{color:#6ee7b7}
         '<div class="jsync-kpi"><small>Tahun Terlibat</small><strong>' + escHtml((r.years || []).join(', ') || '—') + '</strong></div>' +
       '</div>' +
       (dayPills ? '<div class="jsync-days">' + dayPills + '</div>' : '') +
+      diffHtml +
       statusHtml +
       sampleHtml +
       ignoredNote;
