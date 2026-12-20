@@ -11903,7 +11903,7 @@ html[data-theme="dark"] .tkis-as-tile.is-active .tkis-as-lbl{color:#6ee7b7}
   // 3. Create floating App Switcher popover
   const panel = document.createElement('div');
   panel.id = 'tkisAppSwitcher';
-  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('role', 'region');
   panel.setAttribute('aria-label', 'Penukar modul Portal Tunas Khalifah');
   panel.hidden = true;
   panel.innerHTML =
@@ -11993,11 +11993,12 @@ html[data-theme="dark"] .tkis-as-tile.is-active .tkis-as-lbl{color:#6ee7b7}
     if (!crumb) return;
     const active = getNavButtons().find(b => b.getAttribute('aria-current') === 'page');
     const lbl = active ? getLabel(active) : '';
-    if (lbl && lbl.toLowerCase() !== 'utama') {
-      crumb.textContent = lbl;
-      crumb.hidden = false;
+    const show = !!(lbl && lbl.toLowerCase() !== 'utama');
+    if (show) {
+      if (crumb.textContent !== lbl) crumb.textContent = lbl;
+      if (crumb.hidden) crumb.hidden = false;
     } else {
-      crumb.hidden = true;
+      if (!crumb.hidden) crumb.hidden = true;
     }
   }
 
@@ -12166,12 +12167,17 @@ html[data-theme="dark"] .tkis-as-tile.is-active .tkis-as-lbl{color:#6ee7b7}
       if (key !== 'home') recordVisit(key);
     }
   }
-  new MutationObserver(syncActiveTrack).observe(sidebar, {
-    subtree: true,
-    attributes: true,
-    attributeFilter: ['aria-current', 'hidden', 'style']
-  });
-  setTimeout(syncActiveTrack, 300);
+  let trackTimer = 0;
+  function scheduleTrack() {
+    if (trackTimer) clearTimeout(trackTimer);
+    trackTimer = setTimeout(() => { trackTimer = 0; syncActiveTrack(); }, 120);
+  }
+  document.addEventListener('click', function(ev) {
+    if (ev.target && ev.target.closest && ev.target.closest('[data-nav],[data-pp-nav],.module-card,#logout,#loginBtn')) {
+      scheduleTrack();
+    }
+  }, true);
+  setTimeout(syncActiveTrack, 400);
 })();
 </script>
 
