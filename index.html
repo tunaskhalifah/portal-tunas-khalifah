@@ -9479,7 +9479,7 @@ dialog.dsi-v2 button.dsi-done-btn:disabled{opacity:.55;cursor:not-allowed}
 html[data-theme="dark"] dialog.dsi-v2 button.dsi-done-btn{background:#059669!important}
 
 /* === EXECUTIVE PHASE & ACCESS CARDS (PRESTASI GURU) === */
-.pr-phase-cards.pr-v2-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))!important;gap:14px!important}
+.pr-phase-cards.pr-v2-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important;gap:14px!important}
 .pr-v2-card{background:var(--ui-card,#fff);border:1px solid var(--ui-line,#e2e8f0);border-left:4px solid #0f766e;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 16px rgba(15,23,42,.05);transition:box-shadow .18s,transform .18s}
 .pr-v2-card:hover{box-shadow:0 10px 26px rgba(15,23,42,.09)}
 .pr-v2-card.is-open{border-left-color:#16a34a}
@@ -9660,7 +9660,7 @@ html[data-theme="dark"] .pr-v2-danger{background:rgba(244,63,94,.16)!important;c
 .hwm-tab.active .hwm-badge{background:rgba(255,255,255,.22);color:#fff}
 .hwm-msg{margin:0;font-size:13px;font-weight:600;color:#0f5c45}
 .hwm-msg:empty{display:none}
-.hwm-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.hwm-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
 .hwm-card{background:var(--ui-card,#fff);border:1px solid var(--ui-line,#e2e8f0);border-left:4px solid #0f766e;border-radius:16px;padding:15px 17px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
 .hwm-card.has-pending{border-left-color:#d97706}
 .hwm-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -10505,7 +10505,7 @@ html[data-theme="dark"] .pp-rank-pill{background:rgba(15,23,42,.55);border-color
 </script>
 
 <style id="tkisMkMinimalStyle">
-.mk-grid{gap:16px!important;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))!important}
+.mk-grid{gap:16px!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important}
 .mk-card,.mk-detail-sheet{position:relative;background:#ffffff!important;border:1px solid #e6ece8!important;border-top:4px solid #0b4a2e!important;border-radius:16px!important;padding:20px 22px 18px!important;box-shadow:0 8px 24px rgba(15,23,42,.055)!important;display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease}
 .mk-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,23,42,.085)!important}
 .mk-card.is-important,.mk-detail-sheet.is-important{border-left:1px solid #e6ece8!important;border-top:4px solid #0b4a2e!important}
@@ -10939,7 +10939,7 @@ html[data-theme="dark"] .iv-kpi.is-ok strong{color:#6ee7b7}
 .iv-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;padding:12px;border-radius:14px;background:var(--ui-soft);border:1px solid var(--ui-line)}
 .iv-filters label{display:grid;gap:4px;font-size:11.5px;font-weight:600;color:var(--ui-muted)}
 .iv-filters select,.iv-filters input{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--ui-line);border-radius:9px;background:var(--ui-card);color:var(--ui-text);font:inherit;font-size:13px;margin:0}
-.iv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.iv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .iv-card{display:grid;gap:10px;padding:15px 16px;border-radius:15px;background:var(--ui-card);border:1px solid var(--ui-line);border-left:4px solid #0b4a2e}
 .iv-card.is-high{border-left-color:#c0392b}
 .iv-card.is-wait{border-left-color:#d97706}
@@ -11418,4 +11418,238 @@ html[data-theme="dark"] .iv-btn-danger{color:#fca5a5!important}
   };
 })();
 </script>
+
+<style id="tkisThemeMobileAudit">
+/* === 1. DARK MODE COMPLETENESS ACROSS ALL MODULES & DIALOGS === */
+
+/* Makluman Admin Dialogs & Confirm Button */
+html[data-theme="dark"] :is(#mkAdminManager,#mkAdminEditor){
+  --ui-card:#162841;--ui-soft:#1b304e;--ui-text:#e6f0ff;--ui-muted:#b0c2dd;--ui-line:#345071;--ui-field:#122238;
+  color-scheme:dark;background:var(--ui-card)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;
+}
+html[data-theme="dark"] :is(#mkAdminManager,#mkAdminEditor)>.mk-head{
+  background:linear-gradient(115deg,#17324e,#17383b)!important;border-bottom-color:var(--ui-line)!important;
+}
+html[data-theme="dark"] #mkAdminManager .mk-manage-card{
+  background:var(--ui-soft)!important;border-color:var(--ui-line)!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important;
+}
+html[data-theme="dark"] .mk-confirm-btn.is-done,
+html[data-theme="dark"] .mk-confirm-btn:disabled{
+  background:#1d3a30!important;color:#8be2be!important;
+}
+
+/* Kokurikulum Header & Profil Murid Dialog */
+html[data-theme="dark"] #moduleKoku .kk-head{
+  background:linear-gradient(120deg,#16304c,#16383a)!important;border-color:var(--ui-line)!important;color:var(--ui-head)!important;
+}
+html[data-theme="dark"] #moduleKoku .kk-filter{
+  background:var(--ui-card)!important;border-color:var(--ui-line)!important;
+}
+html[data-theme="dark"] .kp-dialog{
+  background:var(--ui-card)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;
+}
+html[data-theme="dark"] .kp-dialog .kp-hero{
+  background:linear-gradient(120deg,#16314d,#163a39)!important;border-color:var(--ui-line)!important;color:var(--ui-text)!important;
+}
+html[data-theme="dark"] .kp-dialog .kk-profile-box,
+html[data-theme="dark"] .kp-dialog .kp-segak-item,
+html[data-theme="dark"] .kp-dialog .kp-editor{
+  background:var(--ui-soft)!important;border-color:var(--ui-line)!important;color:var(--ui-text)!important;
+}
+
+/* Bacaan Al-Quran Header & Skeleton */
+html[data-theme="dark"] #moduleQuran .qs-header{
+  background:linear-gradient(125deg,#16314c,#163a38)!important;border-color:var(--ui-line)!important;
+}
+html[data-theme="dark"] #moduleQuran .qs-skeleton{
+  background:var(--ui-card)!important;border-color:var(--ui-line)!important;
+}
+html[data-theme="dark"] #moduleQuran .qs-skeleton span{
+  background:linear-gradient(90deg,#1b304e 25%,#29456b 50%,#1b304e 75%)!important;background-size:200% 100%!important;
+}
+
+/* Lesson Plan & RPT Icons, Cards, History & Preview */
+html[data-theme="dark"] #moduleLP .lp-v3-title-icon,
+html[data-theme="dark"] #moduleLP .lp-v3-work-icon,
+html[data-theme="dark"] #moduleLP .lp-v3-progress-icon{
+  background:rgba(105,173,255,.16)!important;color:#8cc4ff!important;
+}
+html[data-theme="dark"] #moduleLP #lprOpen:not([hidden]),
+html[data-theme="dark"] #moduleLP #lpMarkahOpen:not([hidden]){
+  background:linear-gradient(120deg,#1d2b4c,#17324c)!important;border-color:#35527a!important;color:var(--ui-text)!important;
+}
+html[data-theme="dark"] #moduleLP #lprOpen small,
+html[data-theme="dark"] #moduleLP #lpMarkahOpen small{
+  color:var(--ui-muted)!important;
+}
+html[data-theme="dark"] dialog.lp-v3-child-dialog{
+  background:var(--ui-card)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;
+}
+html[data-theme="dark"] #rptForm .lp-v3-rpt-context{
+  background:var(--ui-soft)!important;border-color:var(--ui-line)!important;color:var(--ui-text)!important;
+}
+html[data-theme="dark"] .lpr-prev-count{
+  background:rgba(16,185,129,.18)!important;color:#6ee7b7!important;
+}
+
+/* Akademik — Learning Journey Entry */
+html[data-theme="dark"] #moduleAkademik #akLearningJourneyOpen:not([hidden]){
+  background:linear-gradient(115deg,#172e4a,#163839)!important;border-color:var(--ui-line)!important;color:var(--ui-text)!important;
+}
+html[data-theme="dark"] #moduleAkademik #akLearningJourneyOpen small{
+  color:var(--ui-muted)!important;
+}
+
+/* Disiplin & Shared dialog.dsi-v2 Modals */
+html[data-theme="dark"] dialog.dsi-v2 .dsi-shield{
+  background:rgba(148,163,184,.18)!important;color:#e2e8f0!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-pill-id{
+  background:rgba(148,163,184,.18)!important;color:#e2e8f0!important;border-color:rgba(148,163,184,.3)!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-pill-amber{
+  background:rgba(245,158,11,.22)!important;color:#fcd34d!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-pill-red{
+  background:rgba(239,68,68,.22)!important;color:#fca5a5!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-pill-green{
+  background:rgba(16,185,129,.22)!important;color:#6ee7b7!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-pill-blue{
+  background:rgba(59,130,246,.22)!important;color:#93c5fd!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-pill-indigo{
+  background:rgba(99,102,241,.24)!important;color:#c7d2fe!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-pill-lock{
+  background:rgba(239,68,68,.2)!important;color:#fca5a5!important;border-color:rgba(248,113,113,.35)!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-complaint{
+  background:rgba(245,158,11,.14)!important;border-color:rgba(245,158,11,.35)!important;color:#fde68a!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-msg{
+  color:#6ee7b7!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-tab.active{
+  color:var(--ui-head)!important;border-bottom-color:var(--ui-brand)!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-tab-count{
+  background:rgba(148,163,184,.2)!important;color:#cbd5e1!important;
+}
+html[data-theme="dark"] dialog.dsi-v2 .dsi-tab.active .dsi-tab-count{
+  background:var(--ui-brand)!important;color:#08162b!important;
+}
+
+/* Kerja Rumah (#moduleHomework) Dark Mode */
+html[data-theme="dark"] .hwm-kpi span,
+html[data-theme="dark"] .hwm-bar-label{color:#6ee7b7!important}
+html[data-theme="dark"] .hwm-kpi.is-warn span{color:#fcd34d!important}
+html[data-theme="dark"] .hwm-badge{background:rgba(245,158,11,.24)!important;color:#fde68a!important}
+html[data-theme="dark"] .hwm-msg{color:#6ee7b7!important}
+html[data-theme="dark"] .hwm-stat-pill{background:rgba(16,185,129,.22)!important;color:#6ee7b7!important}
+html[data-theme="dark"] .hwm-stat-pill.is-warn{background:rgba(245,158,11,.22)!important;color:#fcd34d!important}
+html[data-theme="dark"] .hwm-stat-pill.is-unchecked{background:rgba(148,163,184,.2)!important;color:#cbd5e1!important}
+html[data-theme="dark"] .hwm-bar{background:rgba(148,163,184,.22)!important}
+html[data-theme="dark"] .hwm-freq-pill{background:var(--ui-soft)!important;border-color:var(--ui-line)!important;color:var(--ui-text)!important}
+html[data-theme="dark"] .hwm-freq-pill.is-high{background:rgba(239,68,68,.2)!important;border-color:rgba(248,113,113,.38)!important;color:#fca5a5!important}
+html[data-theme="dark"] .hwm-wa-card{background:#122238!important;border-color:var(--ui-line)!important;color:var(--ui-text)!important}
+html[data-theme="dark"] .hwm-wa-item{border-bottom-color:var(--ui-line)!important}
+html[data-theme="dark"] .hwm-wa-item strong{color:var(--ui-head)!important}
+html[data-theme="dark"] .hwm-wa-item small{color:var(--ui-muted)!important}
+html[data-theme="dark"] .hwm-wa-sub{background:rgba(16,185,129,.2)!important;color:#6ee7b7!important}
+html[data-theme="dark"] .hwm-wa-foot{background:rgba(16,185,129,.14)!important;border-color:rgba(16,185,129,.35)!important;color:#86efac!important}
+
+/* Prestasi Guru Status Pills Dark Mode */
+html[data-theme="dark"] .pr-phase-cards article>small{
+  background:rgba(148,163,184,.2)!important;color:#e2e8f0!important;
+}
+html[data-theme="dark"] .pr-phase-cards small[data-status="Dalam penilaian"]{
+  background:rgba(245,158,11,.22)!important;color:#fcd34d!important;
+}
+html[data-theme="dark"] .pr-phase-cards small[data-status="Penilaian selesai"]{
+  background:rgba(16,185,129,.22)!important;color:#6ee7b7!important;
+}
+
+/* Kesihatan Annual Card & Pentadbiran Pas Ikhtisas Alert Dark Mode */
+html[data-theme="dark"] #kmDash .km-annual{
+  background:linear-gradient(135deg,#16314f,#1c3e66)!important;color:#dbeafe!important;border-color:#355d8a!important;
+}
+html[data-theme="dark"] #adPassArea{
+  background:linear-gradient(135deg,#331c26,#2a1924)!important;border-color:#6e3545!important;color:#ffd6de!important;
+}
+html[data-theme="dark"] #adPassArea h3{color:#ff9eb2!important}
+html[data-theme="dark"] #adPassArea .jg-today-item{
+  background:#231823!important;border-color:#5a3040!important;color:#ffe4ea!important;
+}
+
+/* === 2. PHONE VIEW & MOBILE RESPONSIVE POLISH (<= 640px / <= 420px) === */
+html,body{max-width:100%;overflow-x:clip}
+#home,#home>section{min-width:0;max-width:100%}
+#kkRecords,.ds-pop-wrap,.ak-table-wrap,#hwmPaneTracker{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+@media (max-width:640px){
+  body.tkis-signed .wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+  .tkis-entry-card-parent,
+  #moduleAkademik #akLearningJourneyEntry{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+  }
+  #dashSection .module-grid,
+  #kmDash .km-dash-grid,
+  .km-placeholder-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+  }
+  dialog.dsi-v2 .dsi-meta-grid,
+  #rptForm .lp-v3-rpt-context{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #mkAdminManager .mk-manage-tools{
+    grid-template-columns:1fr!important;
+  }
+  .hwm-top,.iv-head,#moduleKoku .kk-head,#moduleQuran .qs-header{
+    padding:14px!important;gap:12px!important;
+  }
+  .hwm-top-acts,.iv-head-acts,.kk-actions{
+    width:100%;justify-content:flex-start;
+  }
+  dialog.modal,
+  dialog.dsi-v2,
+  dialog.lp-v3-child-dialog,
+  .kp-dialog,
+  :is(#mkAdminManager,#mkAdminEditor){
+    width:calc(100vw - 16px)!important;
+    max-width:calc(100vw - 16px)!important;
+    max-height:calc(100dvh - 16px)!important;
+    border-radius:16px!important;
+  }
+  dialog.modal .modal-head,
+  dialog.modal .modal-body,
+  .kp-dialog .modal-body,
+  :is(#mkAdminManager,#mkAdminEditor)>.mk-head,
+  :is(#mkAdminManager,#mkAdminEditor) .mk-body{
+    padding-left:14px!important;padding-right:14px!important;
+  }
+  .hwm-card-foot,.pr-v2-head{flex-wrap:wrap}
+}
+
+@media (max-width:460px){
+  .tkis-entry-card-parent,
+  #moduleAkademik #akLearningJourneyEntry,
+  .hwm-filters{
+    grid-template-columns:1fr!important;
+  }
+  .hwm-card,.iv-card,.pr-v2-card,.mk-card{padding:14px!important}
+}
+
+@media (max-width:400px){
+  #dashSection .module-grid,
+  #kmDash .km-dash-grid,
+  .km-placeholder-grid,
+  #moduleLP .lp-v3-actions,
+  dialog.dsi-v2 .dsi-meta-grid,
+  #rptForm .lp-v3-rpt-context{
+    grid-template-columns:1fr!important;
+  }
+}
+</style>
 </body></html>
