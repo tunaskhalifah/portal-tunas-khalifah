@@ -12338,4 +12338,708 @@ html[data-theme="dark"] .tkis-as-tile.is-active .tkis-as-lbl{color:#6ee7b7}
 })();
 </script>
 
+<style id="tkisEGuruBentoCss">
+/* === URUSAN GURU — MODERN BENTO GRID (LIGHT & DARK, DESKTOP & MOBILE) === */
+#moduleEGuru {
+  --egb-bg: #ffffff;
+  --tkis-button-bg: #ffffff;
+  --egb-bg-hover: #fcfdff;
+  --egb-border: #e2e8f0;
+  --egb-border-hover: #cbd5e1;
+  --egb-ink: #0f172a;
+  --egb-muted: #64748b;
+  --egb-pill-bg: #f1f5f9;
+  --egb-pill-ink: #334155;
+  --egb-pill-border: #e2e8f0;
+  --egb-divider: #f1f5f9;
+  --egb-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 20px rgba(15, 23, 42, .04);
+  --egb-shadow-hover: 0 4px 12px rgba(15, 23, 42, .06), 0 14px 28px rgba(15, 23, 42, .07);
+  --egb-ring-track: #e2e8f0;
+  padding-bottom: 28px;
+}
+
+html[data-theme="dark"] #moduleEGuru,
+body.dark #moduleEGuru {
+  --egb-bg: #131c2e;
+  --tkis-button-bg: #131c2e;
+  --egb-bg-hover: #182338;
+  --egb-border: rgba(148, 163, 184, .16);
+  --egb-border-hover: rgba(148, 163, 184, .32);
+  --egb-ink: #f1f5f9;
+  --egb-muted: #94a3b8;
+  --egb-pill-bg: rgba(148, 163, 184, .12);
+  --egb-pill-ink: #cbd5e1;
+  --egb-pill-border: rgba(148, 163, 184, .18);
+  --egb-divider: rgba(148, 163, 184, .12);
+  --egb-shadow: 0 2px 6px rgba(2, 6, 23, .28), 0 10px 24px rgba(2, 6, 23, .24);
+  --egb-shadow-hover: 0 6px 16px rgba(2, 6, 23, .38), 0 14px 30px rgba(2, 6, 23, .32);
+  --egb-ring-track: rgba(148, 163, 184, .18);
+}
+
+/* Header minimalis Bento */
+#moduleEGuru > .module-top,
+#moduleEGuru > .module-top.eg-v2-header,
+#moduleEGuru > .module-top.ad-head-v2 {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  padding: 6px 2px 14px !important;
+  margin: 0 0 14px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#moduleEGuru > .module-top .eg-v2-head-icon,
+#moduleEGuru > .module-top .ad-head-icon {
+  display: none !important;
+}
+
+#moduleEGuru #eGuruBack {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--egb-muted) !important;
+  font-size: .84rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+}
+#moduleEGuru #eGuruBack:hover {
+  color: var(--egb-ink) !important;
+  background: var(--egb-pill-bg) !important;
+}
+
+#moduleEGuru > .module-top > div {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  width: 100%;
+  min-width: 0;
+}
+
+#moduleEGuru > .module-top h2 {
+  margin: 0 !important;
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.15 !important;
+  color: var(--egb-ink) !important;
+}
+
+#moduleEGuru .egb-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+#moduleEGuru > .module-top p {
+  margin: 0 !important;
+  font-size: .92rem !important;
+  line-height: 1.45 !important;
+  color: var(--egb-muted) !important;
+}
+
+#moduleEGuru .egb-session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  background: #059669;
+  color: #ffffff;
+  white-space: nowrap;
+}
+html[data-theme="dark"] #moduleEGuru .egb-session-pill,
+body.dark #moduleEGuru .egb-session-pill {
+  background: rgba(16, 185, 129, .2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, .32);
+}
+
+/* Bento Grid Layout */
+#moduleEGuru > .module-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin-top: 4px !important;
+  align-items: stretch !important;
+}
+
+/* Base Bento Card */
+#moduleEGuru > .module-grid > .module-card {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  min-height: 196px !important;
+  height: 100% !important;
+  padding: 20px !important;
+  margin: 0 !important;
+  text-align: left !important;
+  background: var(--egb-bg) !important;
+  border: 1px solid var(--egb-border) !important;
+  border-radius: 20px !important;
+  color: var(--egb-ink) !important;
+  box-shadow: var(--egb-shadow) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease !important;
+  cursor: pointer;
+}
+
+html[data-theme="dark"] #moduleEGuru > .module-grid > button.module-card:is(#goLP, #tgSaya, #ladGo, #logGo, #prGo),
+body.dark #moduleEGuru > .module-grid > button.module-card:is(#goLP, #tgSaya, #ladGo, #logGo, #prGo) {
+  background: #131c2e !important;
+  background-image: none !important;
+  border-color: rgba(148, 163, 184, .18) !important;
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] #moduleEGuru > .module-grid > button.module-card:is(#goLP, #tgSaya, #ladGo, #logGo, #prGo):hover,
+body.dark #moduleEGuru > .module-grid > button.module-card:is(#goLP, #tgSaya, #ladGo, #logGo, #prGo):hover {
+  background: #182338 !important;
+  background-image: none !important;
+  border-color: rgba(148, 163, 184, .34) !important;
+}
+
+#moduleEGuru > .module-grid > .module-card[hidden] {
+  display: none !important;
+}
+
+#moduleEGuru > .module-grid > .module-card:hover {
+  transform: translateY(-2px);
+  background: var(--egb-bg-hover) !important;
+  border-color: var(--egb-border-hover) !important;
+  box-shadow: var(--egb-shadow-hover) !important;
+}
+
+#moduleEGuru > .module-grid > .module-card:focus-visible {
+  outline: 3px solid #10b981 !important;
+  outline-offset: 2px !important;
+}
+
+/* Card Ordering & Spans (Desktop) */
+#moduleEGuru #goLP   { order: 1; grid-column: span 2; }
+#moduleEGuru #tgSaya { order: 2; grid-column: span 1; }
+#moduleEGuru #ladGo  { order: 3; grid-column: span 1; }
+#moduleEGuru #logGo  { order: 4; grid-column: span 1; }
+#moduleEGuru #prGo   { order: 5; grid-column: span 1; }
+
+/* Icon Badges — Refined Modern Palette */
+#moduleEGuru > .module-grid > .module-card .module-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 !important;
+  border-radius: 13px !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .10);
+}
+#moduleEGuru > .module-grid > .module-card .module-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+#moduleEGuru #goLP .module-icon   { background: linear-gradient(135deg, #10b981, #059669) !important; }
+#moduleEGuru #tgSaya .module-icon { background: linear-gradient(135deg, #6366f1, #4f46e5) !important; }
+#moduleEGuru #ladGo .module-icon  { background: linear-gradient(135deg, #f59e0b, #d97706) !important; }
+#moduleEGuru #logGo .module-icon  { background: linear-gradient(135deg, #14b8a6, #0d9488) !important; }
+#moduleEGuru #prGo .module-icon   { background: linear-gradient(135deg, #a855f7, #7c3aed) !important; }
+
+/* Card Body & Typography */
+#moduleEGuru .egb-card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#moduleEGuru .egb-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#moduleEGuru > .module-grid > .module-card strong {
+  display: block;
+  font-size: 1.04rem !important;
+  font-weight: 750 !important;
+  letter-spacing: -.015em;
+  line-height: 1.25 !important;
+  color: var(--egb-ink) !important;
+  margin: 0 !important;
+}
+
+#moduleEGuru > .module-grid > .module-card small {
+  display: block;
+  font-size: .84rem !important;
+  line-height: 1.45 !important;
+  color: var(--egb-muted) !important;
+  margin: 0 !important;
+}
+
+/* Hero Card LP Shortcuts */
+#moduleEGuru .egb-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+#moduleEGuru .egb-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 650;
+  line-height: 1.2;
+  border: 1px solid var(--egb-pill-border);
+  background: var(--egb-pill-bg);
+  color: var(--egb-pill-ink);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .12s;
+}
+#moduleEGuru .egb-chip-btn:hover {
+  transform: translateY(-1px);
+  border-color: #10b981;
+}
+#moduleEGuru .egb-chip-btn.is-primary {
+  background: rgba(16, 185, 129, .12);
+  border-color: rgba(16, 185, 129, .32);
+  color: #047857;
+}
+html[data-theme="dark"] #moduleEGuru .egb-chip-btn.is-primary,
+body.dark #moduleEGuru .egb-chip-btn.is-primary {
+  background: rgba(16, 185, 129, .18);
+  border-color: rgba(16, 185, 129, .38);
+  color: #6ee7b7;
+}
+
+/* Hero Card Circular Status Ring */
+#moduleEGuru .egb-lp-ring {
+  position: relative;
+  flex: 0 0 92px;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+}
+#moduleEGuru .egb-lp-ring svg {
+  width: 92px;
+  height: 92px;
+  transform: rotate(-90deg);
+}
+#moduleEGuru .egb-ring-track {
+  fill: none;
+  stroke: var(--egb-ring-track);
+  stroke-width: 7;
+}
+#moduleEGuru .egb-ring-fill {
+  fill: none;
+  stroke: #10b981;
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset .35s ease;
+}
+#moduleEGuru .egb-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+}
+#moduleEGuru .egb-ring-val {
+  font-size: .96rem;
+  font-weight: 800;
+  color: var(--egb-ink);
+  line-height: 1.1;
+}
+#moduleEGuru .egb-ring-lbl {
+  font-size: .64rem;
+  font-weight: 600;
+  color: var(--egb-muted);
+  margin-top: 2px;
+  line-height: 1.1;
+}
+
+/* Info Pills & Accent Bar inside Secondary Cards */
+#moduleEGuru .egb-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+#moduleEGuru .egb-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: .74rem;
+  font-weight: 600;
+  background: var(--egb-pill-bg);
+  border: 1px solid var(--egb-pill-border);
+  color: var(--egb-pill-ink);
+  line-height: 1.25;
+}
+#moduleEGuru .egb-meta-pill .egb-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #14b8a6;
+  flex: none;
+}
+
+#moduleEGuru .egb-ladap-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--egb-ring-track);
+  overflow: hidden;
+  margin-top: 6px;
+}
+#moduleEGuru .egb-ladap-bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+/* Footer "Buka →" Row (overrides legacy circle arrow) */
+#moduleEGuru > .module-grid > .module-card .module-tag {
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+  width: 100% !important;
+  height: auto !important;
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--egb-divider) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: .82rem !important;
+  font-weight: 700 !important;
+  color: var(--egb-ink) !important;
+}
+#moduleEGuru > .module-grid > .module-card .module-tag::after {
+  content: none !important;
+  display: none !important;
+}
+#moduleEGuru > .module-grid > .module-card:hover .module-tag {
+  color: #059669 !important;
+}
+html[data-theme="dark"] #moduleEGuru > .module-grid > .module-card:hover .module-tag,
+body.dark #moduleEGuru > .module-grid > .module-card:hover .module-tag {
+  color: #34d399 !important;
+}
+
+/* Tablet (2 columns, Hero spans full width) */
+@media (max-width: 900px) {
+  #moduleEGuru > .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  #moduleEGuru #goLP {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* Mobile Phone (Clean 1-Column Bento Stack matching Dark Phone Mockup) */
+@media (max-width: 640px) {
+  #moduleEGuru {
+    padding-bottom: 92px;
+  }
+  #moduleEGuru > .module-top,
+  #moduleEGuru > .module-top.eg-v2-header {
+    padding: 4px 0 10px !important;
+    margin-bottom: 10px !important;
+  }
+  #moduleEGuru > .module-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+  #moduleEGuru #goLP,
+  #moduleEGuru #tgSaya,
+  #moduleEGuru #ladGo,
+  #moduleEGuru #logGo,
+  #moduleEGuru #prGo {
+    grid-column: 1 / -1 !important;
+  }
+  #moduleEGuru > .module-grid > .module-card {
+    min-height: 0 !important;
+    padding: 16px !important;
+    border-radius: 18px !important;
+    gap: 10px !important;
+  }
+  #moduleEGuru > .module-grid > .module-card .module-icon {
+    width: 40px !important;
+    height: 40px !important;
+    flex-basis: 40px !important;
+    border-radius: 12px !important;
+  }
+  #moduleEGuru > .module-grid > .module-card .module-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  #moduleEGuru .egb-lp-ring {
+    flex-basis: 74px;
+    width: 74px;
+    height: 74px;
+  }
+  #moduleEGuru .egb-lp-ring svg {
+    width: 74px;
+    height: 74px;
+  }
+  #moduleEGuru .egb-ring-val {
+    font-size: .82rem;
+  }
+  #moduleEGuru .egb-ring-lbl {
+    font-size: .58rem;
+  }
+  #moduleEGuru > .module-grid > .module-card .module-tag {
+    padding-top: 10px !important;
+    font-size: .8rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #moduleEGuru > .module-grid > .module-card,
+  #moduleEGuru .egb-chip-btn,
+  #moduleEGuru .egb-ring-fill {
+    transition: none !important;
+  }
+}
+</style>
+<script id="tkisEGuruBentoJs">
+(function () {
+  const root = document.getElementById('moduleEGuru');
+  if (!root || root.dataset.bentoInit === '1') return;
+  root.dataset.bentoInit = '1';
+
+  const year = new Date().getFullYear();
+
+  // 1. Kemaskan Header Urusan Guru (tunjukkan pautan balik + pil Sesi semasa)
+  const top = root.querySelector(':scope > .module-top');
+  const back = document.getElementById('eGuruBack');
+  if (back) {
+    back.hidden = false;
+    back.textContent = '← Portal Utama';
+  }
+  if (top) {
+    const sub = top.querySelector('p');
+    const title = top.querySelector('h2');
+    if (title) title.textContent = 'Urusan Guru';
+    if (sub && !top.querySelector('.egb-session-pill')) {
+      sub.textContent = 'Ruang kerja dan pembangunan guru.';
+      const row = document.createElement('div');
+      row.className = 'egb-subrow';
+      sub.parentNode.insertBefore(row, sub);
+      row.appendChild(sub);
+      const pill = document.createElement('span');
+      pill.className = 'egb-session-pill';
+      pill.textContent = 'Sesi ' + year;
+      row.appendChild(pill);
+    }
+  }
+
+  // Helper: susun isi kad menjadi struktur Bento yang kemas sambil kekalkan ID & pengendali klik
+  function enhanceCard(id, opts) {
+    const card = document.getElementById(id);
+    if (!card || card.dataset.egbCard === '1') return null;
+    card.dataset.egbCard = '1';
+
+    const icon = card.querySelector('.module-icon');
+    const title = card.querySelector('strong');
+    const desc = card.querySelector('small');
+    let tag = card.querySelector('.module-tag');
+    if (!tag) {
+      tag = document.createElement('span');
+      tag.className = 'module-tag';
+      card.appendChild(tag);
+    }
+    if (title && opts.title) title.textContent = opts.title;
+    if (desc && opts.desc) desc.textContent = opts.desc;
+    tag.textContent = 'Buka →';
+
+    const main = document.createElement('div');
+    main.className = 'egb-card-main';
+    const copy = document.createElement('div');
+    copy.className = 'egb-card-copy';
+    if (icon) copy.appendChild(icon);
+    if (title) copy.appendChild(title);
+    if (desc) copy.appendChild(desc);
+    main.appendChild(copy);
+
+    if (opts.extraCopyEl) copy.appendChild(opts.extraCopyEl);
+    if (opts.rightEl) main.appendChild(opts.rightEl);
+
+    card.insertBefore(main, tag);
+    return { card, copy, main, tag };
+  }
+
+  // 2. Kad Hero: Lesson Plan & RPT (dengan pintasan pantas & bulatan kemajuan langsung)
+  const lpShortcuts = document.createElement('div');
+  lpShortcuts.className = 'egb-shortcuts';
+
+  function makeShortcut(label, isPrimary, handler) {
+    const chip = document.createElement('span');
+    chip.className = 'egb-chip-btn' + (isPrimary ? ' is-primary' : '');
+    chip.setAttribute('role', 'button');
+    chip.setAttribute('tabindex', '0');
+    chip.textContent = label;
+    function fire(ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      handler();
+    }
+    chip.addEventListener('click', fire);
+    chip.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') fire(ev);
+    });
+    return chip;
+  }
+
+  const chipNewLP = makeShortcut('＋ LP Baharu', true, function () {
+    const goLP = document.getElementById('goLP');
+    const openLPBtn = document.getElementById('openLP');
+    if (goLP) goLP.click();
+    if (openLPBtn) setTimeout(function () { if (!openLPBtn.hidden) openLPBtn.click(); }, 120);
+  });
+
+  const chipInbox = makeShortcut('Peti Semakan', false, function () {
+    const goLP = document.getElementById('goLP');
+    const openInboxBtn = document.getElementById('openInbox');
+    if (goLP) goLP.click();
+    if (openInboxBtn) setTimeout(function () { if (!openInboxBtn.hidden) openInboxBtn.click(); }, 120);
+  });
+
+  lpShortcuts.append(chipNewLP, chipInbox);
+
+  // Bulatan status Lesson Plan (kemas kini automatik apabila #weekProgress berubah)
+  const ringWrap = document.createElement('div');
+  ringWrap.className = 'egb-lp-ring';
+  ringWrap.setAttribute('aria-hidden', 'true');
+  const circ = 2 * Math.PI * 38;
+  ringWrap.innerHTML =
+    '<svg viewBox="0 0 92 92">' +
+      '<circle class="egb-ring-track" cx="46" cy="46" r="38"></circle>' +
+      '<circle class="egb-ring-fill" cx="46" cy="46" r="38" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * 0.25).toFixed(1) + '"></circle>' +
+    '</svg>' +
+    '<div class="egb-ring-center">' +
+      '<span class="egb-ring-val" id="egbLpRingVal">LP</span>' +
+      '<span class="egb-ring-lbl" id="egbLpRingLbl">Mingguan</span>' +
+    '</div>';
+
+  enhanceCard('goLP', {
+    title: 'Lesson Plan & RPT',
+    desc: 'Rancang, hantar dan semak pengajaran.',
+    extraCopyEl: lpShortcuts,
+    rightEl: ringWrap
+  });
+
+  // Segerakkan kemajuan sebenar LP & keterlihatan Peti Semakan apabila pengguna masuk ke Urusan Guru
+  function syncLpMeta() {
+    const openInboxBtn = document.getElementById('openInbox');
+    if (openInboxBtn) chipInbox.hidden = !!openInboxBtn.hidden;
+    const prog = document.getElementById('weekProgress');
+    const valEl = document.getElementById('egbLpRingVal');
+    const lblEl = document.getElementById('egbLpRingLbl');
+    const fillEl = ringWrap.querySelector('.egb-ring-fill');
+    if (prog && valEl && lblEl && fillEl) {
+      const pct = Math.max(0, Math.min(100, Math.round(Number(prog.value) || 0)));
+      if (pct > 0) {
+        valEl.textContent = pct + '%';
+        lblEl.textContent = 'Minggu Ini';
+        fillEl.style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(1);
+      } else {
+        valEl.textContent = 'LP';
+        lblEl.textContent = 'Mingguan';
+        fillEl.style.strokeDashoffset = (circ * 0.25).toFixed(1);
+      }
+    }
+  }
+  const goEGuruBtn = document.getElementById('goEGuru');
+  if (goEGuruBtn) goEGuruBtn.addEventListener('click', function () { setTimeout(syncLpMeta, 60); });
+  syncLpMeta();
+
+  // 3. Kad Tugasan Saya (dengan 3 lencana kategori sebenar)
+  const tgPills = document.createElement('div');
+  tgPills.className = 'egb-meta-pills';
+  ['Kelas & Subjek', 'Kokurikulum', 'Program Sekolah'].forEach(function (txt) {
+    const p = document.createElement('span');
+    p.className = 'egb-meta-pill';
+    p.textContent = txt;
+    tgPills.appendChild(p);
+  });
+  enhanceCard('tgSaya', {
+    title: 'Tugasan Saya',
+    desc: 'Kelas, kumpulan dan program sekolah saya.',
+    extraCopyEl: tgPills
+  });
+
+  // 4. Kad LADAP / Latihan Guru
+  const ladapExtra = document.createElement('div');
+  ladapExtra.style.width = '100%';
+  ladapExtra.innerHTML =
+    '<div class="egb-meta-pills"><span class="egb-meta-pill">Rekod Tahunan ' + year + '</span></div>' +
+    '<div class="egb-ladap-bar" aria-hidden="true"><span></span></div>';
+  enhanceCard('ladGo', {
+    title: 'LADAP',
+    desc: 'Latihan dan pembangunan profesional.',
+    extraCopyEl: ladapExtra
+  });
+
+  // 5. Kad Logbook Mesyuarat
+  const logExtra = document.createElement('div');
+  logExtra.className = 'egb-meta-pills';
+  logExtra.innerHTML = '<span class="egb-meta-pill"><span class="egb-dot"></span>Agenda &amp; Tindakan</span>';
+  enhanceCard('logGo', {
+    title: 'Logbook Mesyuarat',
+    desc: 'Agenda dan tindakan susulan mesyuarat.',
+    extraCopyEl: logExtra
+  });
+
+  // 6. Kad Prestasi
+  const prExtra = document.createElement('div');
+  prExtra.className = 'egb-meta-pills';
+  prExtra.innerHTML = '<span class="egb-meta-pill">Penilaian • ' + year + '</span>';
+  enhanceCard('prGo', {
+    title: 'Prestasi',
+    desc: 'Penilaian dan maklum balas guru.',
+    extraCopyEl: prExtra
+  });
+})();
+</script>
+
 </body></html>
